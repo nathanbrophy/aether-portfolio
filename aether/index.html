@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aether: a system design · Nathan Brophy</title>
+<meta name="description" content="Aether, a platform I designed for teams that let AI agents change their code. Every change becomes an event, and the context agents work from stays current.">
+<meta name="theme-color" content="#0b0e15">
+<meta name="color-scheme" content="dark">
+<style>html{background:#0b0e15}</style>
+<script type="speculationrules">
+{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"selector_matches":"[target=_blank], [download]"}}]},"eagerness":"moderate"}]}
+</script>
+<script>
+(function(){try{var d=document.documentElement,q=new URLSearchParams(location.search),
+g=function(k){var v=q.get(k);if(!v)try{v=localStorage.getItem('site.'+k)}catch(e){}return v},
+c=g('contrast')||(matchMedia('(prefers-contrast: more)').matches?'aaa':'aa');
+d.setAttribute('data-contrast',c==='aaa'?'aaa':'aa');
+d.setAttribute('data-color',g('color')==='mono'?'mono':'full');}catch(e){}})();
+</script>
+<meta property="og:title" content="Aether: a system design · Nathan Brophy">
+<meta property="og:description" content="A platform design for teams that let AI agents change their code: every change becomes an event, and the context agents work from stays current.">
+<meta property="og:type" content="article">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Michroma&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/aether.css">
+</head>
+<body class="aether-page">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap site-header-inner">
+    <a class="wordmark" href="../index.html">Nathan Brophy</a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="../projects/glacier/index.html">Glacier</a>
+      <a href="../projects/tilde/index.html">Tilde</a>
+      <a href="../aether/index.html" aria-current="page">Aether</a>
+      <a href="../index.html#writing">Writing</a>
+    </nav>
+    <div class="site-links">
+      <a href="https://github.com/nathanbrophy" target="_blank" rel="me noopener noreferrer">GitHub</a>
+      <a href="https://www.linkedin.com/in/nathan-brophy-905a16171" target="_blank" rel="me noopener noreferrer">LinkedIn</a>
+      <div class="display-menu" data-display>
+        <button class="display-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="display-panel">
+          <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"/></svg>
+          <span class="display-btn-label">Display</span>
+        </button>
+        <div class="display-panel" id="display-panel" role="group" aria-label="Display settings" hidden>
+          <div class="display-row">
+            <span class="display-row-label" id="display-contrast-label">Contrast</span>
+            <div class="pill-group" role="group" aria-labelledby="display-contrast-label">
+              <button class="pill" type="button" data-display-set="contrast:aa" aria-pressed="true">AA</button>
+              <button class="pill" type="button" data-display-set="contrast:aaa" aria-pressed="false">AAA</button>
+            </div>
+          </div>
+          <div class="display-row">
+            <span class="display-row-label" id="display-color-label">Color</span>
+            <div class="pill-group" role="group" aria-labelledby="display-color-label">
+              <button class="pill" type="button" data-display-set="color:full" aria-pressed="true">Full</button>
+              <button class="pill" type="button" data-display-set="color:mono" aria-pressed="false">Mono</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- TOP ------------------------------------------------------------------ -->
+  <section class="section hero-compact aether-hero" id="top" aria-labelledby="page-title">
+    <div class="wrap hero-compact-inner has-aside">
+      <div>
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="../index.html">Home</a></li>
+            <li aria-current="page">Aether</li>
+          </ol>
+        </nav>
+        <span class="kicker">System design</span>
+        <h1 id="page-title">Aether</h1>
+        <p class="lead">A platform design for teams that let AI agents change their code.</p>
+        <ul class="ax-co" aria-label="The four layers">
+          <li class="ax-co-4 layer-front"><a href="index.html?layer=front#system" data-ax-layer="front"><span class="k">L4</span><span class="n">Front door</span><span class="t">One way in for people and their agents.</span><span class="go">open layer →</span></a></li>
+          <li class="ax-co-3 layer-supply"><a href="index.html?layer=supply#system" data-ax-layer="supply"><span class="k">L3</span><span class="n">Supply chain</span><span class="t">Builds verified, attested and signed.</span><span class="go">open layer →</span></a></li>
+          <li class="ax-co-2 layer-control"><a href="index.html?layer=control#system" data-ax-layer="control"><span class="k">L2</span><span class="n">Control plane</span><span class="t">Policy at every decision point, GitOps deploys.</span><span class="go">open layer →</span></a></li>
+          <li class="ax-co-1 layer-data"><a href="index.html?layer=data#system" data-ax-layer="data"><span class="k">L1</span><span class="n">Data</span><span class="t">Registries and a tamper-evident log.</span><span class="go">open layer →</span></a></li>
+        </ul>
+      </div>
+      <div class="hero-compact-aside">
+        <div class="ax-hero">
+          <div class="iso-stage aether-iso ax-hero-iso" aria-hidden="true">
+            <div class="iso-stack">
+              <div class="iso-layer layer-data" style="--i:0"><span class="ax-hero-tag">L1 · DATA</span><span class="iso-node ax-tile" style="--x:7.5%;--y:19.6%"></span><span class="iso-node ax-tile" style="--x:27%;--y:19.6%"></span><span class="iso-node ax-tile" style="--x:46.5%;--y:19.6%"></span><span class="iso-node ax-tile" style="--x:66%;--y:19.6%"></span><span class="iso-node ax-tile" style="--x:85.5%;--y:19.6%"></span><span class="iso-node ax-tile" style="--x:7.5%;--y:46.5%"></span><span class="iso-node ax-tile" style="--x:66%;--y:46.5%"></span><span class="iso-node ax-tile" style="--x:7.5%;--y:73.4%"></span><span class="iso-node ax-tile" style="--x:46.5%;--y:73.4%"></span><span class="iso-node ax-tile" style="--x:66%;--y:73.4%"></span></div>
+              <div class="iso-layer layer-control" style="--i:1"><span class="ax-hero-tag">L2 · CONTROL PLANE</span><span class="iso-node ax-tile" style="--x:7.5%;--y:19.6%"></span><span class="iso-node ax-tile" style="--x:85.5%;--y:19.6%"></span><span class="iso-node ax-tile" style="--x:7.5%;--y:46.5%"></span><span class="iso-node ax-tile" style="--x:27%;--y:46.5%"></span><span class="iso-node ax-tile" style="--x:66%;--y:46.5%"></span><span class="iso-node ax-tile" style="--x:85.5%;--y:46.5%"></span><span class="iso-node ax-tile" style="--x:46.5%;--y:73.4%"></span><span class="iso-node ax-tile" style="--x:66%;--y:73.4%"></span></div>
+              <div class="iso-layer layer-supply" style="--i:2"><span class="ax-hero-tag">L3 · SUPPLY CHAIN</span><span class="iso-node ax-tile" style="--x:7.5%;--y:19.6%"></span><span class="iso-node ax-tile" style="--x:27%;--y:19.6%"></span><span class="iso-node ax-tile" style="--x:46.5%;--y:19.6%"></span><span class="iso-node ax-tile" style="--x:66%;--y:19.6%"></span><span class="iso-node ax-tile" style="--x:66%;--y:46.5%"></span><span class="iso-node ax-tile" style="--x:85.5%;--y:46.5%"></span><span class="iso-node ax-tile" style="--x:27%;--y:73.4%"></span><span class="iso-node ax-tile" style="--x:46.5%;--y:73.4%"></span><span class="iso-node ax-tile" style="--x:66%;--y:73.4%"></span><span class="iso-node ax-tile" style="--x:85.5%;--y:73.4%"></span></div>
+              <div class="iso-layer layer-front" style="--i:3"><span class="ax-hero-tag">L4 · FRONT DOOR</span><span class="iso-node ax-tile" style="--x:7.5%;--y:19.6%"></span><span class="iso-node ax-tile" style="--x:27%;--y:19.6%"></span><span class="iso-node ax-tile" style="--x:66%;--y:19.6%"></span><span class="iso-node ax-tile" style="--x:85.5%;--y:19.6%"></span><span class="iso-node ax-tile" style="--x:27%;--y:46.5%"></span><span class="iso-node ax-tile" style="--x:46.5%;--y:46.5%"></span><span class="iso-node ax-tile" style="--x:66%;--y:46.5%"></span><span class="iso-node ax-tile" style="--x:46.5%;--y:73.4%"></span><span class="iso-node ax-tile" style="--x:66%;--y:73.4%"></span></div>
+              <div class="iso-pulse layer-control" style="--i:1;--x:45%;--y:18%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="page-nav" aria-label="Sections of this page">
+    <div class="wrap page-nav-inner">
+      <a href="#idea">Idea</a>
+      <a href="#system">System</a>
+      <a href="#tradeoffs">Trade-offs</a>
+      <a href="#contracts">Contracts</a>
+    </div>
+  </nav>
+
+  <!-- IDEA ----------------------------------------------------------------- -->
+  <section class="section" id="idea" aria-labelledby="idea-title">
+    <div class="wrap">
+      <header class="section-head">
+        <div class="section-head-row"><span class="kicker">01 · Idea</span></div>
+        <h2 id="idea-title">The idea</h2>
+        <p>An agent is only as good as the context it works from. In most repos that context goes stale the moment a schema changes or a build lands, and the checks that keep a change safe are spread across separate tools.</p>
+        <p>Aether treats every change as an event. Events keep the context current, and the same events pass through policy, signing and an audit log on the way.</p>
+      </header>
+
+      <ol class="flow-steps">
+        <li><b>A change becomes an event</b><span>A merge request, a schema edit or a build lands on the event stream as a fact.</span></li>
+        <li><b>Events update context</b><span>Schemas, mocks, seed data and tests update from those facts.</span></li>
+        <li><b>Agents read the context</b><span>A managed MCP server serves it to the team's agents.</span></li>
+        <li><b>Guardrails run throughout</b><span>Lockfile checks, attestation, signing and policy apply to every change.</span></li>
+      </ol>
+
+      <aside class="note ax-line">
+        <span class="note-label">Where I drew the line</span>
+        <p>Aether holds the control plane: events, the log and policy decisions. Code, builds, clusters, secrets and models stay with each team, so it never hosts source or touches a production cluster.</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- SYSTEM --------------------------------------------------------------- -->
+  <section class="section" id="system" aria-labelledby="system-title">
+    <div class="wrap">
+      <header class="section-head">
+        <div class="section-head-row"><span class="kicker">02 · System</span></div>
+        <h2 id="system-title">The system</h2>
+        <p>Open a layer to see its parts, play a change through it, or break something and watch what contains it.</p>
+      </header>
+    </div>
+    <div class="wrap-wide">
+      <div id="explorer-mount" class="mount-empty"></div>
+      <noscript>
+        <ul class="layer-legend ax-noscript">
+          <li class="layer-front"><span class="k">L4</span><span class="name">Front door</span><span class="sub">Developers, agents, web UI, CLI, API, managed MCP server, agent runtime, review agent, Ask Aether.</span></li>
+          <li class="layer-supply"><span class="k">L3</span><span class="name">Supply chain</span><span class="sub">Lockfile verifier, attestor, SBOM, provenance, signer, Rekor, the team's OCI registry, vulnerability registry, reachability, VEX.</span></li>
+          <li class="layer-control"><span class="k">L2</span><span class="name">Control plane</span><span class="sub">CEL policy engine, policy bundles, CI action, GitOps CD, circuit breaker, rebuilder, sandboxes, network isolation, exposure score.</span></li>
+          <li class="layer-data"><span class="k">L1</span><span class="name">Data</span><span class="sub">Spec repo integration, schema registry, breaking-change engines, mocks, third-party catalog, seeds, test registry, NATS JetStream, change log, projectors.</span></li>
+        </ul>
+      </noscript>
+    </div>
+  </section>
+
+  <!-- TRADE-OFFS ----------------------------------------------------------- -->
+  <section class="section" id="tradeoffs" aria-labelledby="tradeoffs-title">
+    <div class="wrap">
+      <header class="section-head">
+        <div class="section-head-row"><span class="kicker">03 · Trade-offs</span></div>
+        <h2 id="tradeoffs-title">Trade-offs</h2>
+        <p>The calls that shaped the design, and what each one costs.</p>
+      </header>
+      <div class="table-wrap ax-tradeoffs">
+        <table class="table">
+          <caption class="sr-only">Design trade-offs</caption>
+          <thead><tr><th scope="col">I chose</th><th scope="col">Instead of</th><th scope="col">What it costs</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Keep builds, clusters and models with the team; host only the control plane</th><td data-label="Instead of">Running builds and environments for them</td><td data-label="What it costs">Aether does not own the runner, so trust has to come from checking what CI claims</td></tr>
+            <tr><th scope="row">Context that catches up in minutes, with every answer naming the commit it reflects</th><td data-label="Instead of">Context fresh within seconds</td><td data-label="What it costs">An agent can act on context a few minutes old</td></tr>
+            <tr><th scope="row">Verify lockfiles in CI</th><td data-label="Instead of">Running a dependency proxy</td><td data-label="What it costs">It checks what was declared and resolved, not each network fetch</td></tr>
+            <tr><th scope="row">Store each policy decision with its result and reasons</th><td data-label="Instead of">A full, replayable record of every decision</td><td data-label="What it costs">An old decision cannot be replayed exactly</td></tr>
+            <tr><th scope="row">Embeddings on the team's own model key</th><td data-label="Instead of">Hosting an open model</td><td data-label="What it costs">Semantic search is off until a key is added; graph queries still work</td></tr>
+            <tr><th scope="row">Authors declare the schema version in the file</th><td data-label="Instead of">Deriving the version from the diff</td><td data-label="What it costs">It relies on people bumping it, so a mismatch with the diff is flagged</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTRACTS ------------------------------------------------------------ -->
+  <section class="section" id="contracts" aria-labelledby="contracts-title">
+    <div class="wrap">
+      <header class="section-head">
+        <div class="section-head-row"><span class="kicker">04 · Contracts</span></div>
+        <h2 id="contracts-title">Two files a team writes</h2>
+        <p>The examples use a made-up payments service.</p>
+      </header>
+
+      <div class="tabs">
+        <div class="tablist" role="tablist" aria-label="Contracts" data-hash>
+          <button class="tab" role="tab" type="button" id="tab-c-yaml" aria-controls="contract-yaml" aria-selected="true">aether.yaml</button>
+          <button class="tab" role="tab" type="button" id="tab-c-policy" aria-controls="contract-policy" aria-selected="false">Policy</button>
+        </div>
+
+        <div class="tab-panel contract" role="tabpanel" id="contract-yaml" aria-labelledby="tab-c-yaml">
+          <div class="contract-why">
+            <p>The one file in each repo. <code>aether init</code> writes what it found into it, so nothing about discovery is hidden.</p>
+          </div>
+<figure class="codeblock">
+<figcaption class="codeblock-head"><span class="codeblock-name">aether.yaml</span></figcaption>
+<pre class="code" data-lang="yaml"><code>version: 1
+project: payments
+services:
+  api:
+    path: services/api
+    provides: [schemas/orders.openapi.yaml, proto/refunds.proto]
+    consumes: [stripe, schemas/ledger.avsc]
+  worker:
+    path: services/worker
+schemas:
+  - path: schemas/orders.openapi.yaml
+    compat: backward          # backward | forward | full | none, default backward
+  - path: db/migrations
+    kind: postgres-migrations
+tests:
+  junit: [&quot;**/junit*.xml&quot;]
+  coverage: [&quot;**/coverage.out&quot;, &quot;**/lcov.info&quot;]
+external: [stripe, openai]
+features:
+  build:
+    mode: managed             # managed | byo | off
+    byo:
+      lockfiles: [package-lock.json, go.sum]
+      sbom: dist/sbom.spdx.json   # optional; generated if absent
+  sign: true
+  mocks: true
+  seeds: true
+  tests: true
+  review: true
+  mcp: true</code></pre>
+</figure>
+        </div>
+
+        <div class="tab-panel contract" role="tabpanel" id="contract-policy" aria-labelledby="tab-c-policy">
+          <div class="contract-why">
+            <p>Policies are YAML with CEL expressions. Every rule carries a message and a fix, so a denial tells the author what to do next.</p>
+          </div>
+<figure class="codeblock">
+<figcaption class="codeblock-head"><span class="codeblock-name">policies/no-breaking-without-approval.yaml</span></figcaption>
+<pre class="code" data-lang="yaml"><code>apiVersion: aether.dev/v1
+kind: Policy
+metadata:
+  name: no-breaking-without-approval
+  pack: baseline@1.2.0
+spec:
+  hook: change.merge
+  mode: enforce                 # enforce | warn | audit
+  match: &quot;change.schemas.exists(s, s.breaking)&quot;
+  rules:
+    - id: approved
+      expr: &quot;change.approvals.exists(a, a.role == 'contract-owner')&quot;
+      message: &quot;Breaking schema change needs a contract owner's approval.&quot;
+      fix: &quot;Ask {{owners}} to approve, or bump to a new major and keep v1.&quot;
+  exceptions:
+    - expr: &quot;repo.labels.exists(l, l == 'prototype')&quot;
+      expires: 2027-01-01</code></pre>
+</figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEXT ----------------------------------------------------------------- -->
+  <section class="section section-tight" id="next" aria-labelledby="next-title">
+    <div class="wrap">
+      <h2 class="sr-only" id="next-title">More</h2>
+      <div class="card-grid cols-3">
+        <a class="card" href="../projects/glacier/index.html"><span class="card-kicker">Open source</span><h3 class="card-title">Glacier</h3><p class="card-body">A Go framework of small libraries and a CLI built only from them.</p><span class="card-go">Open the project</span></a>
+        <a class="card" href="../projects/tilde/index.html"><span class="card-kicker">Open source</span><h3 class="card-title">Tilde</h3><p class="card-body">A desktop IDE for reading, tracing and trusting code that an AI wrote.</p><span class="card-go">Open the project</span></a>
+        <a class="card" href="../index.html"><span class="card-kicker">Home</span><h3 class="card-title">Nathan Brophy</h3><p class="card-body">Open source, what I believe about platforms, how I run delivery and my writing.</p><span class="card-go">Back to home</span></a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot">
+      <a class="wordmark" href="../index.html">Nathan Brophy</a>
+      <nav class="foot-links" aria-label="Footer">
+        <a href="../aether/index.html">Aether</a>
+        <a href="../projects/glacier/index.html">Glacier</a>
+        <a href="../projects/tilde/index.html">Tilde</a>
+        <a href="https://github.com/nathanbrophy" target="_blank" rel="me noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/nathan-brophy-905a16171" target="_blank" rel="me noopener noreferrer">LinkedIn</a>
+        <a href="https://medium.com/@nathanpbrophy" target="_blank" rel="me noopener noreferrer">Medium</a>
+      </nav>
+    </div>
+    <p class="foot-note">This site is static HTML with no trackers.</p>
+  </div>
+</footer>
+
+<script defer src="../assets/js/site.js"></script>
+<script defer src="../assets/js/aether/data.js"></script>
+<script defer src="../assets/js/aether/explorer.js"></script>
+</body>
+</html>

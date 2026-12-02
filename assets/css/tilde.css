@@ -1,0 +1,168 @@
+/* Tilde project page. Loaded after base.css and diagrams.css.
+   Accent pair from the token palette: violet (primary) and teal (secondary).
+   Colors are tokens only, so the display modes restyle this page for free. */
+
+.tilde-page { --lc: var(--violet); }
+.tl-violet { --lc: var(--violet); }
+.tl-teal { --lc: var(--teal); }
+
+/* ---------- hero ---------- */
+.tilde-page .hero-compact h1 { letter-spacing: 0; }
+.tl-mark { color: var(--violet); }
+
+/* Review illustration in the hero aside. Text only, not a screenshot.
+   State is carried by the word (ok / attention) and the border style. */
+.tl-review { width: 100%; max-width: 480px; margin-left: auto; overflow: hidden; }
+.tl-review-list { list-style: none; margin: 0; padding: 0; }
+.tl-review-row {
+  padding: var(--space-5);
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+}
+.tl-review-row:first-child { border-top: 0; }
+.tl-review-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-width: 0;
+}
+.tl-path {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text);
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.tl-state {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: var(--stroke) solid color-mix(in srgb, var(--sc) var(--edge), transparent);
+  color: var(--sc);
+}
+.tl-state-ok { --sc: var(--teal); }
+.tl-state-att { --sc: var(--amber); border-style: dashed; }
+.tl-review-meta {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--muted);
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.tl-review-meta b { font-weight: 500; color: var(--violet); }
+.tl-review-why { font-size: 14px; line-height: 1.6; color: var(--soft); margin: 0; }
+
+/* ---------- status ---------- */
+.tl-status .subhead { margin-bottom: var(--space-5); }
+.tl-status .dl dt, .tl-dl dt { color: var(--lc); }
+
+/* ---------- layout helpers ---------- */
+.tl-two {
+  display: grid;
+  gap: var(--space-7);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+}
+@media (max-width: 960px) { .tl-two { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); } }
+.tl-two > * { min-width: 0; margin: 0; }
+.tl-after { margin-top: var(--space-7); }
+.tl-more { display: grid; gap: var(--space-4); margin-top: var(--space-7); }
+
+.tl-group {
+  margin: var(--space-8) 0 var(--space-5);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.section-head + .tl-group { margin-top: 0; }
+.tilde-page .card .card-body { margin-bottom: 0; }
+.tl-closing .card { text-decoration: none; }
+
+/* ---------- details: detail behind a click ---------- */
+.tl-details {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.tl-details > summary {
+  cursor: pointer;
+  padding: var(--space-5);
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  color: var(--soft);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  border-radius: var(--radius);
+}
+.tl-details > summary::-webkit-details-marker { display: none; }
+.tl-details > summary::before {
+  content: "+";
+  flex: none;
+  width: 24px;
+  height: 24px;
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  color: var(--lc);
+  line-height: 1;
+}
+.tl-details[open] > summary::before { content: "\2212"; }
+.tl-details > summary:hover { color: var(--text); }
+.tl-details-body { padding: var(--space-2) var(--space-5) var(--space-5); }
+.tl-details-body > p { margin: 0 0 var(--space-5); color: var(--soft); max-width: 68ch; }
+.tl-details-body .codeblock, .tl-details .table-wrap { margin: 0; }
+@media print { .tl-details > summary::before { display: none; } }
+
+/* ---------- diagrams ---------- */
+.tl-fallback { color: var(--muted); }
+/* base.css sets svg { max-width: 100% }, which squeezes a diagram below its
+   minimum scale on narrow screens. Diagrams keep their own width and scroll
+   inside their viewport instead. */
+.tilde-page .dg-svg { max-width: none; }
+
+/* ---------- laws ---------- */
+.tl-laws { counter-reset: law; list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); }
+.tl-laws li {
+  counter-increment: law;
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  gap: var(--space-2);
+  color: var(--body);
+}
+.tl-laws li::before {
+  content: "0" counter(law);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--lc);
+  padding-top: 3px;
+}
+
+/* ---------- architecture facts: label + one line ---------- */
+.tl-facts { list-style: none; padding: 0; margin-bottom: 0; display: grid; gap: var(--gap); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.tl-facts li {
+  display: grid;
+  gap: var(--space-2);
+  padding-left: var(--space-5);
+  border-left: 2px var(--ls, solid) color-mix(in srgb, var(--lc) var(--edge), transparent);
+  color: var(--soft);
+  font-size: 15.5px;
+  line-height: 1.7;
+  align-content: start;
+  min-width: 0;
+}
+.tl-facts-k { font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--lc); }
+@media (max-width: 760px) { .tl-facts { grid-template-columns: minmax(0, 1fr); } }

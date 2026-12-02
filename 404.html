@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found · Nathan Brophy</title>
+<meta name="description" content="There is no page at this address. Links to the home page, Glacier and Tilde.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0e15">
+<meta name="color-scheme" content="dark">
+<style>html{background:#0b0e15}</style>
+<script type="speculationrules">
+{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"selector_matches":"[target=_blank], [download]"}}]},"eagerness":"moderate"}]}
+</script>
+<script>
+(function(){try{var d=document.documentElement,q=new URLSearchParams(location.search),
+g=function(k){var v=q.get(k);if(!v)try{v=localStorage.getItem('site.'+k)}catch(e){}return v},
+c=g('contrast')||(matchMedia('(prefers-contrast: more)').matches?'aaa':'aa');
+d.setAttribute('data-contrast',c==='aaa'?'aaa':'aa');
+d.setAttribute('data-color',g('color')==='mono'?'mono':'full');}catch(e){}})();
+</script>
+<!-- This page can be served from any URL depth, so nothing here uses a relative path.
+     The icon is inlined, the CSS is inlined, and the links are fixed up by the script at the end. -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2306070F'/%3E%3Cg fill='none' stroke-width='2.5' stroke-linejoin='round'%3E%3Cpath d='M12 40 L32 50 L52 40 L32 30 Z' stroke='%2373DACA'/%3E%3Cpath d='M12 32 L32 42 L52 32 L32 22 Z' stroke='%237AA2F7'/%3E%3Cpath d='M12 24 L32 34 L52 24 L32 14 Z' stroke='%23BB9AF7'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Michroma&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+/* Page switches: a short crossfade between pages (same-origin navigations in
+   Chromium browsers) with the header held in place, so moving between pages
+   does not flash or jump. Other browsers just load the page as before. */
+@view-transition { navigation: auto; }
+.site-header { view-transition-name: site-header; }
+::view-transition-old(root),
+::view-transition-new(root) { animation-duration: 180ms; animation-timing-function: ease-out; }
+::view-transition-group(site-header) { animation-duration: 0s; }
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+}
+/* The tokens are a copy of the ones in assets/css/base.css, display modes included.
+   This page cannot load base.css (see the note above), so keep the two in step. */
+:root {
+  --ground-ink: #0b0e15;
+  --surface: rgba(17, 21, 30, 0.88);
+  --surface-solid: #11151e;
+  --control-bg: rgba(17, 21, 30, 0.7);
+  --header-bg: rgba(11, 14, 21, 0.8);
+  --well-bg: rgba(9, 11, 22, 0.88);
+  --active: rgba(238, 241, 255, 0.14);
+  --shadow: rgba(0, 0, 0, 0.5);
+  --hover: rgba(238, 241, 255, 0.08);
+  --line-soft: rgba(238, 241, 255, 0.06);
+  --line: rgba(170, 200, 255, 0.12);
+  --line-strong: rgba(170, 200, 255, 0.22);
+  --line-hover: rgba(238, 241, 255, 0.35);
+  --text: #eef1ff;
+  --text-max: #ffffff;
+  --body: #d3d8ee;
+  --muted: #a9b0cc;
+  --faint: #8f96b6;
+  --on-light: #0b0e15;
+  --blue: #7aa2f7;
+  --violet: #bb9af7;
+  --teal: #73daca;
+  --ice: #7dcfff;
+  --amber: #e0af68;
+  --focus: var(--blue);
+  --focus-w: 2px;
+  --stroke: 1px;
+  --tint: 5%;
+  --grid: 14%;
+  --fs-body: 17px;
+  --gutter: 32px;
+  --font-display: "Michroma", "Inter", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+}
+@media (max-width: 640px) { :root { --fs-body: 16px; --gutter: 20px; } }
+@media (min-width: 1200px) { :root { --gutter: 48px; } }
+
+@media screen {
+  /* AAA: every text / background pair is at least 7:1. */
+  html[data-contrast="aaa"] {
+    --surface: #0f131b;
+    --control-bg: #0f131b;
+    --header-bg: #0b0e15;
+    --well-bg: #0e121a;
+    --hover: rgba(238, 241, 255, 0.14);
+    --active: rgba(238, 241, 255, 0.22);
+    --line-soft: rgba(170, 200, 255, 0.22);
+    --line: rgba(238, 241, 255, 0.28);
+    --line-strong: rgba(238, 241, 255, 0.48);
+    --line-hover: rgba(238, 241, 255, 0.75);
+    --text: #f6f8ff;
+    --body: #e6e9f8;
+    --muted: #c3c9e0;
+    --faint: #b0b7d1;
+    --blue: #a3bfff;
+    --violet: #cdb6ff;
+    --teal: #86e6d6;
+    --ice: #86e6d6;
+    --amber: #ecc07f;
+    --focus: var(--text-max);
+    --focus-w: 3px;
+    --stroke: 1.5px;
+  }
+  @media (min-width: 641px) { html[data-contrast="aaa"] { --fs-body: 18px; } }
+
+  /* Mono: every hue becomes a step on a gray ramp. */
+  html[data-color="mono"] {
+    --ground-ink: #070707;
+    --surface: rgba(13, 13, 13, 0.9);
+    --surface-solid: #101010;
+    --control-bg: rgba(13, 13, 13, 0.72);
+    --header-bg: rgba(7, 7, 7, 0.76);
+    --well-bg: rgba(11, 11, 11, 0.9);
+    --hover: rgba(255, 255, 255, 0.08);
+    --active: rgba(255, 255, 255, 0.14);
+    --shadow: rgba(0, 0, 0, 0.6);
+    --line-soft: rgba(255, 255, 255, 0.06);
+    --line: rgba(255, 255, 255, 0.11);
+    --line-strong: rgba(255, 255, 255, 0.20);
+    --line-hover: rgba(255, 255, 255, 0.38);
+    --text: #f4f4f4;
+    --body: #dcdcdc;
+    --muted: #b2b2b2;
+    --faint: #979797;
+    --on-light: #070707;
+    --amber: #f4f4f4;
+    --teal: #dcdcdc;
+    --ice: #dcdcdc;
+    --blue: #c8c8c8;
+    --violet: #bcbcbc;
+    --focus: var(--text-max);
+  }
+  html[data-color="mono"][data-contrast="aaa"] {
+    --surface: #0c0c0c;
+    --control-bg: #0c0c0c;
+    --header-bg: #070707;
+    --well-bg: #0b0b0b;
+    --hover: rgba(255, 255, 255, 0.14);
+    --active: rgba(255, 255, 255, 0.22);
+    --line-soft: rgba(255, 255, 255, 0.18);
+    --line: rgba(255, 255, 255, 0.28);
+    --line-strong: rgba(255, 255, 255, 0.48);
+    --line-hover: rgba(255, 255, 255, 0.75);
+    --text: #fafafa;
+    --body: #ebebeb;
+    --muted: #c8c8c8;
+    --faint: #b6b6b6;
+  }
+  html[data-contrast="aaa"] .site-header { -webkit-backdrop-filter: none; backdrop-filter: none; border-bottom-color: var(--line); }
+  /* Never color alone: links are underlined in AAA and mono. */
+  html[data-contrast="aaa"] .site-links a,
+  html[data-color="mono"] .site-links a,
+  html[data-contrast="aaa"] .foot-links a,
+  html[data-color="mono"] .foot-links a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  html[data-contrast="aaa"] .more a,
+  html[data-color="mono"] .more a { text-decoration-color: currentColor; }
+  html[data-color="mono"] .foot-links a:hover { color: var(--text); }
+  html[data-color="mono"] .art { filter: grayscale(1); }
+  /* Layers without hue: Data solid, Control plane dashed, Supply chain dotted, Front door double. */
+  html[data-color="mono"] .plane { border-width: 2px; }
+  html[data-color="mono"] .plane.l-control { border-style: dashed; }
+  html[data-color="mono"] .plane.l-supply { border-style: dotted; }
+  html[data-color="mono"] .plane.l-front { border-style: double; border-width: 4px; }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--ground-ink);
+  color: var(--body);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+a { color: inherit; text-decoration: none; }
+a:focus-visible { outline: var(--focus-w) solid var(--focus); outline-offset: 3px; border-radius: 6px; }
+.wrap { width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 var(--gutter); }
+
+.skip-link {
+  position: absolute; left: 12px; top: -80px; z-index: 10;
+  padding: 10px 16px; border: 1px solid var(--line-strong); border-radius: 999px;
+  background: var(--surface-solid); color: var(--text); font-size: 14px;
+}
+.skip-link:focus { top: 12px; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap;
+}
+[hidden] { display: none !important; }
+
+/* Header and footer: copies of the site shell rules in base.css (sections 05, 06, 10, 18 and 21). */
+.site-header {
+  position: sticky; top: 0; z-index: 60;
+  background: var(--header-bg); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line-soft);
+}
+.site-header-inner {
+  position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 10px 16px; padding-top: 14px; padding-bottom: 14px;
+}
+.wordmark {
+  font-family: var(--font-display); font-size: 14px; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--text); white-space: nowrap; padding: 8px 0;
+}
+.site-nav {
+  display: flex; gap: 4px; padding: 4px;
+  border: 1px solid var(--line); border-radius: 999px; background: var(--control-bg);
+}
+.site-nav a {
+  padding: 8px 15px; border-radius: 999px; color: var(--body); font-size: 14px; line-height: 1.4;
+  white-space: nowrap; transition: background-color 0.2s, color 0.2s;
+}
+.site-nav a:hover { color: var(--text); background: var(--hover); }
+.site-links { display: flex; align-items: center; gap: 4px; }
+.site-links a {
+  padding: 8px 10px; border-radius: 999px; color: var(--muted);
+  font-family: var(--font-mono); font-size: 12.5px; white-space: nowrap;
+}
+.site-links a:hover { color: var(--text); }
+.ext::after {
+  content: ""; display: inline-block; width: 0.5em; height: 0.5em; margin-left: 0.4em;
+  border-top: 1.5px solid currentColor; border-right: 1.5px solid currentColor; transform: translateY(-0.15em);
+}
+
+.display-menu { display: flex; align-items: center; margin-left: 8px; }
+html:not(.js) .display-menu { display: none; }
+.display-btn {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 14px 0 11px;
+  border: 1px solid var(--line-strong); border-radius: 999px; background: var(--control-bg);
+  color: var(--body); font-family: var(--font-mono); font-size: 12.5px; line-height: 1;
+  white-space: nowrap; cursor: pointer; transition: color 0.2s, border-color 0.2s;
+}
+.display-btn:hover, .display-btn[aria-expanded="true"] { color: var(--text); border-color: var(--line-hover); }
+.display-btn svg { width: 16px; height: 16px; flex: none; }
+.display-panel {
+  position: absolute; top: calc(100% - 2px); right: var(--gutter); z-index: 70;
+  display: grid; gap: 16px; width: max-content; max-width: calc(100vw - 2 * var(--gutter));
+  padding: 24px; border: 1px solid var(--line-strong); border-radius: 14px;
+  background: var(--surface-solid); box-shadow: 0 18px 50px var(--shadow);
+}
+.display-row { display: grid; grid-template-columns: 78px auto; align-items: center; gap: 12px; }
+.display-row-label {
+  color: var(--muted); font-family: var(--font-mono); font-size: 11.5px;
+  letter-spacing: 0.1em; text-transform: uppercase;
+}
+.pill-group {
+  display: inline-flex; width: fit-content; max-width: 100%; gap: 4px; padding: 4px;
+  border: 1px solid var(--line); border-radius: 999px; background: var(--well-bg);
+}
+.pill {
+  min-width: 64px; min-height: 38px; padding: 0 14px; border: none; border-radius: 999px;
+  background: transparent; color: var(--body); font-family: var(--font-mono); font-size: 12px;
+  white-space: nowrap; cursor: pointer; transition: background-color 0.2s, color 0.2s;
+}
+.pill:hover:not([aria-pressed="true"]) { background: var(--hover); }
+.pill[aria-pressed="true"] { background: var(--text); color: var(--on-light); font-weight: 500; }
+button:focus-visible { outline: var(--focus-w) solid var(--focus); outline-offset: 3px; }
+
+@media (max-width: 860px) {
+  .site-nav { order: 3; width: 100%; overflow-x: auto; scrollbar-width: none; }
+  .site-nav::-webkit-scrollbar { display: none; }
+  .site-nav a { padding: 8px 12px; font-size: 13.5px; }
+}
+@media (max-width: 420px) {
+  .wordmark { font-size: 12px; letter-spacing: 0.06em; }
+  .site-links { gap: 0; }
+  .site-links a { padding: 8px 5px; font-size: 12px; }
+  .site-links a.ext::after { display: none; }
+  .display-menu { margin-left: 2px; }
+  .display-btn { min-height: 34px; padding: 0 8px; gap: 0; }
+  .display-btn-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+}
+@media (max-width: 380px) {
+  .wordmark { font-size: 11px; letter-spacing: 0.04em; }
+  .site-header-inner { column-gap: 6px; }
+  .site-links a { padding: 8px 4px; font-size: 11.5px; }
+}
+
+main { flex: 1; display: flex; align-items: center; padding: clamp(64px, 10vw, 144px) 0; }
+.grid {
+  display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: clamp(40px, 6vw, 96px); align-items: center;
+}
+@media (max-width: 860px) { .grid { grid-template-columns: minmax(0, 1fr); } .art { order: -1; } }
+
+.kicker {
+  display: block; font-family: var(--font-mono); font-size: 13px;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--ice);
+}
+h1 {
+  margin: 24px 0 0; font-family: var(--font-display); font-weight: 400;
+  font-size: clamp(26px, 4.2vw, 46px); line-height: 1.25; letter-spacing: 0.01em;
+  color: var(--text); text-wrap: balance;
+}
+.lead { margin: 28px 0 0; max-width: 52ch; font-size: clamp(17px, 1.5vw, 19px); color: var(--body); }
+.path {
+  margin: 28px 0 0; padding: 14px 18px; max-width: 560px;
+  border: 1px solid var(--line); border-radius: 12px; background: var(--surface);
+  font-family: var(--font-mono); font-size: 13px; color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.path[hidden] { display: none; }
+.path b { font-weight: 500; color: var(--amber); }
+.actions { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 40px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 52px; padding: 0 26px; border: 1px solid var(--line-strong); border-radius: 999px;
+  background: var(--control-bg); color: var(--text); font-size: 15px; line-height: 1.2;
+  transition: transform 0.2s var(--ease), border-color 0.2s, background-color 0.2s;
+}
+.btn:hover { border-color: var(--line-hover); transform: translateY(-1px); }
+.btn-primary { background: var(--text); border-color: var(--text); color: var(--on-light); font-weight: 600; }
+.btn-primary:hover { background: var(--text-max); border-color: var(--text-max); }
+.more { margin: 32px 0 0; font-size: 15px; color: var(--muted); }
+.more a { color: var(--text); text-decoration: underline; text-decoration-color: var(--line-hover); text-underline-offset: 4px; }
+.more a:hover { text-decoration-color: currentColor; }
+
+/* The site motif: four wireframe layer planes, as on the home page. */
+.art { display: flex; justify-content: center; }
+.stage { --s: clamp(160px, 24vw, 280px); position: relative; width: calc(var(--s) * 1.5); height: calc(var(--s) * 1.5); }
+.stack {
+  position: absolute; left: 50%; top: 62%; width: var(--s); height: var(--s);
+  margin: calc(var(--s) / -2) 0 0 calc(var(--s) / -2);
+  transform: rotateX(58deg) rotate(-38deg); transform-style: preserve-3d;
+}
+.plane {
+  position: absolute; inset: 0; border: var(--stroke) solid var(--c); border-radius: 6px;
+  transform: translateZ(calc(var(--i) * var(--s) * 0.22));
+  background:
+    linear-gradient(color-mix(in srgb, var(--c) var(--grid), transparent) 1px, transparent 1px) 0 0 / 25% 25%,
+    linear-gradient(90deg, color-mix(in srgb, var(--c) var(--grid), transparent) 1px, transparent 1px) 0 0 / 25% 25%,
+    color-mix(in srgb, var(--c) var(--tint), transparent);
+}
+
+.site-footer { padding: 56px 0 64px; border-top: 1px solid var(--line); }
+.foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 24px; }
+.foot-links { display: flex; flex-wrap: wrap; gap: 10px 28px; font-size: 14px; }
+.foot-links a { color: var(--body); }
+.foot-links a:hover { color: var(--violet); }
+.foot-note { margin: 32px 0 0; max-width: 68ch; color: var(--faint); font-size: 13px; line-height: 1.65; }
+
+@media (prefers-reduced-motion: reduce) { .btn, .pill, .display-btn, .site-nav a { transition: none; } .btn:hover { transform: none; } }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap site-header-inner">
+    <a class="wordmark" href="/" data-site="index.html">Nathan Brophy</a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/projects/glacier/index.html" data-site="projects/glacier/index.html">Glacier</a>
+      <a href="/projects/tilde/index.html" data-site="projects/tilde/index.html">Tilde</a>
+      <a href="/aether/index.html" data-site="aether/index.html">Aether</a>
+      <a href="/index.html#writing" data-site="index.html#writing">Writing</a>
+    </nav>
+    <div class="site-links">
+      <a class="ext" href="https://github.com/nathanbrophy" target="_blank" rel="me noopener noreferrer">GitHub<span class="sr-only"> (opens in a new tab)</span></a>
+      <a class="ext" href="https://www.linkedin.com/in/nathan-brophy-905a16171" target="_blank" rel="me noopener noreferrer">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
+      <div class="display-menu" data-display>
+        <button class="display-btn" type="button" aria-expanded="false" aria-controls="display-panel">
+          <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"/></svg>
+          <span class="display-btn-label">Display</span>
+        </button>
+        <div class="display-panel" id="display-panel" role="group" aria-label="Display settings" hidden>
+          <div class="display-row">
+            <span class="display-row-label" id="display-contrast-label">Contrast</span>
+            <div class="pill-group" role="group" aria-labelledby="display-contrast-label">
+              <button class="pill" type="button" data-display-set="contrast:aa" aria-pressed="true">AA</button>
+              <button class="pill" type="button" data-display-set="contrast:aaa" aria-pressed="false">AAA</button>
+            </div>
+          </div>
+          <div class="display-row">
+            <span class="display-row-label" id="display-color-label">Color</span>
+            <div class="pill-group" role="group" aria-labelledby="display-color-label">
+              <button class="pill" type="button" data-display-set="color:full" aria-pressed="true">Full</button>
+              <button class="pill" type="button" data-display-set="color:mono" aria-pressed="false">Mono</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap grid">
+    <div>
+      <span class="kicker">404 · Not found</span>
+      <h1>Nothing is deployed at this address.</h1>
+      <p class="lead">I moved this page or never built it. The rest of the site is one click away.</p>
+      <p class="path" id="path" hidden></p>
+      <div class="actions">
+        <a class="btn btn-primary" href="/" data-site="index.html">Home</a>
+        <a class="btn" href="/projects/glacier/index.html" data-site="projects/glacier/index.html">Glacier</a>
+        <a class="btn" href="/projects/tilde/index.html" data-site="projects/tilde/index.html">Tilde</a>
+      </div>
+      <p class="more">Or read the <a href="/aether/index.html" data-site="aether/index.html">Aether system design</a>.</p>
+    </div>
+    <div class="art" aria-hidden="true">
+      <div class="stage">
+        <div class="stack">
+          <div class="plane l-data" style="--i:0; --c:var(--teal)"></div>
+          <div class="plane l-control" style="--i:1; --c:var(--blue)"></div>
+          <div class="plane l-supply" style="--i:2; --c:var(--violet)"></div>
+          <div class="plane l-front" style="--i:3; --c:var(--amber)"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot">
+      <a class="wordmark" href="/" data-site="index.html">Nathan Brophy</a>
+      <nav class="foot-links" aria-label="Footer">
+        <a href="/aether/index.html" data-site="aether/index.html">Aether</a>
+        <a href="/projects/glacier/index.html" data-site="projects/glacier/index.html">Glacier</a>
+        <a href="/projects/tilde/index.html" data-site="projects/tilde/index.html">Tilde</a>
+        <a href="https://github.com/nathanbrophy" target="_blank" rel="me noopener noreferrer">GitHub<span class="sr-only"> (opens in a new tab)</span></a>
+        <a href="https://www.linkedin.com/in/nathan-brophy-905a16171" target="_blank" rel="me noopener noreferrer">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
+        <a href="https://medium.com/@nathanpbrophy" target="_blank" rel="me noopener noreferrer">Medium<span class="sr-only"> (opens in a new tab)</span></a>
+      </nav>
+    </div>
+    <p class="foot-note">This site is static HTML with no trackers.</p>
+  </div>
+</footer>
+
+<script>
+/* Display control. site.js cannot load here, so this is a small copy of its behavior:
+   same attributes on <html>, same localStorage keys (site.contrast, site.color). */
+(function () {
+  try {
+    var root = document.documentElement;
+    root.className += ' js';
+    var menu = document.querySelector('[data-display]');
+    if (!menu) return;
+    var btn = menu.querySelector('.display-btn');
+    var panel = menu.querySelector('.display-panel');
+    var sets = menu.querySelectorAll('[data-display-set]');
+    function sync() {
+      for (var i = 0; i < sets.length; i++) {
+        var p = sets[i].getAttribute('data-display-set').split(':');
+        sets[i].setAttribute('aria-pressed', root.getAttribute('data-' + p[0]) === p[1] ? 'true' : 'false');
+      }
+    }
+    function isOpen() { return btn.getAttribute('aria-expanded') === 'true'; }
+    function setOpen(on, refocus) {
+      panel.hidden = !on;
+      btn.setAttribute('aria-expanded', on ? 'true' : 'false');
+      if (!on && refocus) btn.focus();
+    }
+    btn.addEventListener('click', function () { setOpen(!isOpen()); });
+    panel.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-display-set]') : null;
+      if (!b) return;
+      var p = b.getAttribute('data-display-set').split(':');
+      root.setAttribute('data-' + p[0], p[1]);
+      try { localStorage.setItem('site.' + p[0], p[1]); } catch (err) { /* private mode */ }
+      sync();
+    });
+    document.addEventListener('keydown', function (e) {
+      if ((e.key === 'Escape' || e.key === 'Esc') && isOpen()) { e.preventDefault(); setOpen(false, true); }
+    });
+    document.addEventListener('click', function (e) {
+      if (isOpen() && !menu.contains(e.target)) setOpen(false);
+    });
+    menu.addEventListener('focusout', function (e) {
+      if (isOpen() && e.relatedTarget && !menu.contains(e.relatedTarget)) setOpen(false);
+    });
+    sync();
+    if (/[?&]display=open\b/.test(location.search)) setOpen(true);
+  } catch (e) { /* the page still works without the control */ }
+})();
+
+/* A 404 page is served at whatever URL was asked for, so relative links cannot be trusted.
+   Without this script every site link points at "/", which is right on a custom domain or a
+   user site. On GitHub project pages the site lives under "/<repo>/", so this checks whether
+   the first path segment is the site root (by loading the favicon from there) and, if it is,
+   points the links at it. */
+(function () {
+  try {
+    var loc = window.location;
+    var links = document.querySelectorAll('a[data-site]');
+
+    function apply(root) {
+      for (var i = 0; i < links.length; i++) {
+        links[i].setAttribute('href', root + links[i].getAttribute('data-site'));
+      }
+    }
+
+    var path = document.getElementById('path');
+    if (path && loc.protocol !== 'file:' && loc.pathname && loc.pathname !== '/') {
+      var shown = loc.pathname;
+      try { shown = decodeURIComponent(shown); } catch (e) { /* keep the raw path */ }
+      if (shown.length > 120) shown = shown.slice(0, 120) + '...';
+      var label = document.createElement('span');
+      label.textContent = 'No page at ';
+      var value = document.createElement('b');
+      value.textContent = shown;
+      path.appendChild(label);
+      path.appendChild(value);
+      path.hidden = false;
+    }
+
+    if (loc.protocol === 'file:') { apply('./'); return; }   /* opened straight from disk */
+
+    apply('/');
+    var first = loc.pathname.split('/')[1];
+    if (!first || first.indexOf('.') !== -1) return;          /* "/" or "/404.html": root is "/" */
+    var probe = new Image();
+    probe.onload = function () { apply('/' + first + '/'); };
+    probe.src = '/' + first + '/favicon.svg';
+  } catch (e) { /* the plain links still work */ }
+})();
+</script>
+</body>
+</html>
+

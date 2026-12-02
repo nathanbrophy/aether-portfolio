@@ -1,0 +1,272 @@
+/* Glacier project page. Loaded after base.css and diagrams.css.
+   Page-specific only: tokens in, no colors of its own. */
+
+.page-glacier .hero-compact .kicker { color: var(--blue); }
+
+/* The terminal is the hero visual, so it stays on phones: it drops under
+   the copy instead of being hidden like other hero asides. */
+.gl-hero-aside { min-width: 0; padding-top: clamp(0px, 4vw, 56px); }
+@media (max-width: 960px) {
+  .page-glacier .hero-compact-aside.gl-hero-aside { display: block; padding-top: 0; }
+}
+
+/* ---------- Terminal: a real `glacier init my-app --yes` session ---------- */
+.gl-term {
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--code-bg);
+  overflow: hidden;
+}
+.gl-term-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 40px;
+  padding: 0 var(--space-2) 0 var(--space-4);
+  border-bottom: 1px solid var(--line);
+  background: var(--surface-solid);
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+.gl-term-dots { display: inline-flex; gap: 6px; }
+.gl-term-dots i { width: 9px; height: 9px; border: 1px solid var(--line-strong); border-radius: 50%; }
+.gl-term-title { color: var(--soft); }
+/* Small tag naming where the output comes from. */
+.gl-term-tag {
+  margin-left: auto;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--blue) 18%, transparent);
+  border: 1px solid color-mix(in srgb, var(--blue) 45%, transparent);
+  color: var(--blue);
+  font-weight: 600;
+  font-size: 11.5px;
+}
+.gl-term-body {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-5) var(--space-5) var(--space-6);
+  color: var(--code-text);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.7;
+  font-variant-ligatures: none;
+}
+.gl-line { display: block; white-space: pre; overflow: hidden; text-overflow: ellipsis; }
+.gl-line:first-child { margin-bottom: var(--space-1); }
+.gl-ps { color: var(--faint); }
+.gl-cmd { color: var(--text); font-weight: 600; }
+/* report.Calm lines are ANSI 256 color 87 (cyan): the glyph bold, the text plain. */
+.gl-calm { color: var(--teal); }
+/* Kaomoji: bold like report.Status draws them, with symbol-font fallbacks. */
+.gl-k {
+  font-family: var(--font-mono), "Segoe UI Symbol", "DejaVu Sans Mono", ui-monospace, monospace;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+}
+
+/* term.Box with rounded corners, padding (1, 2, 1, 2) and the title set
+   into the top border, drawn with CSS so the edges stay straight. */
+.gl-box {
+  position: relative;
+  display: block;
+  align-self: flex-start;
+  min-width: min(32ch, 100%);
+  margin-top: var(--space-5);
+  padding: 1.7em 2ch 1.7em;
+  border: 1px solid color-mix(in srgb, var(--blue) 60%, transparent);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+}
+.gl-box-title {
+  position: absolute;
+  top: 0;
+  left: 1ch;
+  padding: 0 1ch;
+  transform: translateY(-50%);
+  background: var(--code-bg);
+  color: var(--teal);
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: pre;
+}
+
+@media (max-width: 640px) {
+  .gl-term-body { padding: var(--space-4) var(--space-4) var(--space-5); font-size: 11.5px; }
+  .gl-term-tag { display: none; }
+}
+
+/* ---------- Why: one paragraph set as a statement ---------- */
+.page-glacier .prose.gl-why { max-width: none; }
+.gl-why p {
+  max-width: 40ch;
+  margin: 0;
+  font-family: var(--font-head);
+  font-size: clamp(22px, 2.4vw, 34px);
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: 0;
+  color: var(--text);
+}
+@media (max-width: 640px) {
+  .gl-why p { font-family: var(--font-body); font-size: 19px; line-height: 1.55; }
+}
+
+/* ---------- Diagram mounts: fallback text shown until the script replaces it ---------- */
+.gl-diagram { min-width: 0; }
+.gl-fallback { border: 1px dashed var(--line-strong); border-radius: var(--radius); padding: var(--pad); color: var(--soft); font-size: 15px; }
+.gl-fallback ul, .gl-fallback ol { margin: 0; padding-left: 20px; }
+.gl-fallback li { margin: var(--space-2) 0; }
+
+/* base.css caps every svg at max-width: 100%, which shrinks a diagram below
+   its minimum scale on narrow screens instead of letting it pan inside its
+   own viewport. Restore the diagram library's intended sizing on this page. */
+.page-glacier .dg-svg { max-width: none; }
+
+/* Space between a block and what follows it */
+.gl-after { margin-top: var(--space-7); }
+
+/* ---------- Tier table ---------- */
+.gl-tiers th, .gl-tiers td { padding-top: var(--space-4); padding-bottom: var(--space-4); vertical-align: middle; }
+.gl-tiers code { white-space: nowrap; }
+.gl-tiers td:nth-child(2) code { margin-right: var(--space-2); }
+/* Tier name as a solid block in its layer color. */
+.gl-tier {
+  display: inline-flex;
+  align-items: center;
+  min-height: 26px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--lc, var(--accent));
+  color: var(--blue);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+.gl-tier .lc-dot { display: none; }
+
+@media (max-width: 720px) {
+  .gl-tiers, .gl-tiers tbody, .gl-tiers tr, .gl-tiers th, .gl-tiers td { display: block; width: auto; }
+  .gl-tiers thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .gl-tiers tr { padding: var(--space-5) var(--pad); border-bottom: 1px solid var(--line); }
+  .gl-tiers tr:last-child { border-bottom: 0; }
+  .gl-tiers tbody th, .gl-tiers tbody td { padding: 0; border: 0; background: none; }
+  .gl-tiers tbody td { margin-top: var(--space-3); }
+  .gl-tiers td:nth-child(2) { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .gl-tiers td:nth-child(2) code { margin-right: 0; }
+}
+
+/* ---------- Shared contracts: three blocks, the first one keyed ---------- */
+.gl-contracts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap);
+  margin-bottom: 0;
+}
+.gl-contract {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--pad);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface-solid);
+}
+.gl-contract dt {
+  align-self: flex-start;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--raised);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.gl-contract dd { margin: 0; color: var(--body); font-size: 16px; line-height: 1.6; }
+.gl-contract:first-child { background: var(--navy); border-color: var(--navy-line); border-left: 3px solid var(--accent); }
+.gl-contract:first-child dt { background: color-mix(in srgb, var(--blue) 18%, transparent);
+  border: 1px solid color-mix(in srgb, var(--blue) 45%, transparent); color: var(--blue); }
+@media (max-width: 860px) {
+  .gl-contracts { grid-template-columns: minmax(0, 1fr); }
+}
+
+
+/* Status block in the hero */
+.gl-status { margin-top: var(--space-6); max-width: 62ch; }
+.gl-status q { color: var(--text); quotes: "\201C" "\201D"; }
+
+/* Why: one paragraph, a little larger than body */
+.gl-why p { font-size: clamp(18px, 1.5vw, 20px); line-height: 1.7; color: var(--body); }
+
+/* Diagram mount: fallback text shown until the script replaces it */
+.gl-diagram { min-width: 0; }
+.gl-fallback { border: 1px dashed var(--line-strong); border-radius: var(--radius); padding: var(--pad); color: var(--soft); font-size: 15px; }
+.gl-fallback ul, .gl-fallback ol { margin: 0; padding-left: 20px; }
+.gl-fallback li { margin: var(--space-2) 0; }
+
+/* Space between a block and what follows it */
+.gl-after { margin-top: var(--space-7); }
+.page-glacier .note.gl-after { max-width: 68ch; }
+.page-glacier .dl.gl-after { max-width: 860px; }
+.page-glacier .note a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+
+/* Tier table */
+.gl-tiers th, .gl-tiers td { padding-top: var(--space-4); padding-bottom: var(--space-4); vertical-align: top; }
+.gl-tiers td:nth-child(2) code { margin-right: var(--space-2); white-space: nowrap; }
+.gl-tier { display: inline-flex; align-items: center; gap: var(--space-2); font-family: var(--font-mono); font-size: 13px; white-space: nowrap; color: var(--lc, var(--muted)); }
+
+/* Code sample */
+.gl-code { margin: 0; max-width: 860px; }
+
+/* Spec lifecycle */
+.gl-life { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; margin: 0; padding: 0; list-style: none; counter-reset: life; }
+.gl-life li { position: relative; padding: var(--space-5); border: 1px solid var(--line); border-right-width: 0; background: var(--surface); min-width: 0; counter-increment: life; }
+.gl-life li:first-child { border-radius: var(--radius-sm) 0 0 var(--radius-sm); }
+.gl-life li:last-child { border-right-width: 1px; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
+.gl-life .s { display: block; font-family: var(--font-mono); font-size: 14px; color: var(--text); }
+.gl-life .s::before { content: counter(life) "  "; color: var(--faint); white-space: pre; }
+.gl-life-fig { margin: 0; }
+.gl-life .n { display: block; margin-top: var(--space-3); font: 500 28px/1 var(--font-mono); color: var(--text); }
+.gl-life-cap { margin-top: var(--space-4); color: var(--muted); font-size: 14.5px; line-height: 1.6; }
+.gl-life .d {display: block; margin-top: var(--space-3); color: var(--muted); font-size: 14.5px; line-height: 1.55; }
+.gl-life li.is-gate { border-color: color-mix(in srgb, var(--blue) var(--edge), transparent); border-right-width: 1px; background: color-mix(in srgb, var(--blue) var(--tint), var(--surface-solid)); z-index: 1; }
+.gl-life li.is-gate + li { border-left-width: 0; }
+.gl-life .gate { display: inline-block; margin-top: var(--space-3); padding: 2px 10px; border: 1px solid currentColor; border-radius: 999px; font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--blue); }
+@media (max-width: 1000px) {
+  .gl-life { grid-template-columns: minmax(0, 1fr); }
+  .gl-life li { border-right-width: 1px; border-bottom-width: 0; border-radius: 0; }
+  .gl-life li:first-child { border-radius: var(--radius-sm) var(--radius-sm) 0 0; }
+  .gl-life li:last-child { border-bottom-width: 1px; border-radius: 0 0 var(--radius-sm) var(--radius-sm); }
+  .gl-life li.is-gate { border-bottom-width: 1px; }
+  .gl-life li.is-gate + li { border-left-width: 1px; border-top-width: 0; }
+}
+
+/* base.css caps every svg at max-width: 100%, which shrinks a diagram below
+   its minimum scale on narrow screens instead of letting it pan inside its
+   own viewport. Restore the diagram library's intended sizing on this page. */
+.page-glacier .dg-svg { max-width: none; }
+
+/* Tier table on phones: each tier becomes a stacked block */
+.gl-tiers code { white-space: nowrap; }
+@media (max-width: 720px) {
+  .gl-tiers, .gl-tiers tbody, .gl-tiers tr, .gl-tiers th, .gl-tiers td { display: block; width: auto; }
+  .gl-tiers thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .gl-tiers tr { padding: var(--space-5) var(--pad); border-bottom: 1px solid var(--line); }
+  .gl-tiers tr:last-child { border-bottom: 0; }
+  .gl-tiers tbody th, .gl-tiers tbody td { padding: 0; border: 0; background: none; }
+  .gl-tiers tbody td { margin-top: var(--space-3); }
+  .gl-tiers td:nth-child(2) { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .gl-tiers td:nth-child(2) code { margin-right: 0; }
+}
+.gl-status .nowrap { white-space: nowrap; }
+
+@media screen {
+  html[data-color="mono"] .gl-box { border-color: var(--line-hover); }
+  html[data-color="mono"] .gl-calm, html[data-color="mono"] .gl-box-title { color: var(--text); }
+}

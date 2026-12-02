@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tilde: a reading-first IDE · Nathan Brophy</title>
+<meta name="description" content="Tilde is my desktop IDE in Go and Vue 3 for reading, tracing and trusting code that an AI wrote.">
+<meta name="theme-color" content="#0b0e15">
+<meta name="color-scheme" content="dark">
+<style>html{background:#0b0e15}</style>
+<script type="speculationrules">
+{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"selector_matches":"[target=_blank], [download]"}}]},"eagerness":"moderate"}]}
+</script>
+<script>
+(function(){try{var d=document.documentElement,q=new URLSearchParams(location.search),
+g=function(k){var v=q.get(k);if(!v)try{v=localStorage.getItem('site.'+k)}catch(e){}return v},
+c=g('contrast')||(matchMedia('(prefers-contrast: more)').matches?'aaa':'aa');
+d.setAttribute('data-contrast',c==='aaa'?'aaa':'aa');
+d.setAttribute('data-color',g('color')==='mono'?'mono':'full');}catch(e){}})();
+</script>
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Michroma&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/diagrams.css">
+<link rel="stylesheet" href="../../assets/css/tilde.css">
+<script defer src="../../assets/js/site.js"></script>
+<script defer src="../../assets/js/diagrams.js"></script>
+<script defer src="../../assets/js/projects/tilde-diagrams.js"></script>
+</head>
+<body class="tilde-page">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap site-header-inner">
+    <a class="wordmark" href="../../index.html">Nathan Brophy</a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="../../projects/glacier/index.html">Glacier</a>
+      <a href="../../projects/tilde/index.html" aria-current="page">Tilde</a>
+      <a href="../../aether/index.html">Aether</a>
+      <a href="../../index.html#writing">Writing</a>
+    </nav>
+    <div class="site-links">
+      <a href="https://github.com/nathanbrophy" target="_blank" rel="me noopener noreferrer">GitHub</a>
+      <a href="https://www.linkedin.com/in/nathan-brophy-905a16171" target="_blank" rel="me noopener noreferrer">LinkedIn</a>
+      <div class="display-menu" data-display>
+        <button class="display-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="display-panel">
+          <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"/></svg>
+          <span class="display-btn-label">Display</span>
+        </button>
+        <div class="display-panel" id="display-panel" role="group" aria-label="Display settings" hidden>
+          <div class="display-row">
+            <span class="display-row-label" id="display-contrast-label">Contrast</span>
+            <div class="pill-group" role="group" aria-labelledby="display-contrast-label">
+              <button class="pill" type="button" data-display-set="contrast:aa" aria-pressed="true">AA</button>
+              <button class="pill" type="button" data-display-set="contrast:aaa" aria-pressed="false">AAA</button>
+            </div>
+          </div>
+          <div class="display-row">
+            <span class="display-row-label" id="display-color-label">Color</span>
+            <div class="pill-group" role="group" aria-labelledby="display-color-label">
+              <button class="pill" type="button" data-display-set="color:full" aria-pressed="true">Full</button>
+              <button class="pill" type="button" data-display-set="color:mono" aria-pressed="false">Mono</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero-compact">
+    <div class="wrap hero-compact-inner has-aside">
+      <div>
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="../../index.html">Home</a></li>
+            <li aria-current="page">Tilde</li>
+          </ol>
+        </nav>
+        <span class="kicker lc-text tl-violet">Open source · desktop IDE</span>
+        <h1><span class="tl-mark" aria-hidden="true">~</span>tilde</h1>
+        <p class="lead">A reading-first IDE for reviewing code that AI wrote. I use it every day to review agent work.</p>
+        <div class="hero-meta">
+          <span class="chip chip-neutral">Go 1.25</span>
+          <span class="chip chip-neutral">Wails v2</span>
+          <span class="chip chip-neutral">Vue 3 + TypeScript</span>
+          <span class="chip chip-neutral">CodeMirror 6</span>
+          <span class="chip chip-neutral">Apache-2.0</span>
+          <span class="chip chip-open">v0.6.0 · unsigned builds</span>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://github.com/nathanbrophy/tilde-ide" target="_blank" rel="noopener noreferrer">Repository</a>
+          <a class="btn" href="https://nathanbrophy.github.io/tilde-ide/" target="_blank" rel="noopener noreferrer">Project site</a>
+          <a class="btn" href="https://github.com/nathanbrophy/tilde-ide/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+        </div>
+      </div>
+      <div class="hero-compact-aside">
+        <div class="panel tl-review" role="group" aria-label="Illustration: three rows of a change review">
+          <div class="panel-head"><span>change review</span><span>illustration, not a screenshot</span></div>
+          <ul class="tl-review-list">
+            <li class="tl-review-row">
+              <div class="tl-review-top"><span class="tl-path">internal/spec/spec.go</span><span class="tl-state tl-state-ok">ok</span></div>
+              <p class="tl-review-meta"><b>spec</b> Spec backbone<br><b>tests</b> TestDiscover, TestSplitFrontmatter</p>
+            </li>
+            <li class="tl-review-row">
+              <div class="tl-review-top"><span class="tl-path">internal/example/handler.go</span><span class="tl-state tl-state-att">attention</span></div>
+              <p class="tl-review-why">governed by Example spec, but it declares no tests</p>
+            </li>
+            <li class="tl-review-row">
+              <div class="tl-review-top"><span class="tl-path">internal/example/parse.go</span><span class="tl-state tl-state-att">attention</span></div>
+              <p class="tl-review-why">no governing spec - unspec'd change</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-tight" id="status" aria-labelledby="status-title">
+    <div class="wrap">
+      <div class="panel panel-pad tl-status">
+        <h2 class="subhead mt-0" id="status-title">Where it stands</h2>
+        <dl class="dl">
+          <dt>Release</dt>
+          <dd><code>v0.6.0</code>, a personal project.</dd>
+          <dt>Platforms</dt>
+          <dd>macOS universal, Windows x64. Linux from source.</dd>
+          <dt>Signing</dt>
+          <dd>Unsigned. Checksums and build provenance ship with each release.</dd>
+          <dt>Scope</dt>
+          <dd>Go first. Call graph, tests and heatmap read Go only.</dd>
+          <dt>Not built yet</dt>
+          <dd>Spec grading and the spec-code-test graph.</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="idea" aria-labelledby="idea-title">
+    <div class="wrap">
+      <header class="section-head">
+        <div class="section-head-row"><span class="kicker lc-text tl-violet">01 · The idea</span></div>
+        <h2 id="idea-title">The job flipped from writing to reading</h2>
+        <p>AI writes more of the code, so my time goes to reading it and deciding whether to trust it. Tilde is built for that: no chat sidebar, no LLM autocomplete.</p>
+      </header>
+      <div class="tl-two">
+        <aside class="note tl-violet">
+          <span class="note-label">Why</span>
+          <p>A diff cannot tell me if a change is intended. A spec and its tests can.</p>
+        </aside>
+        <figure class="quote tl-teal">
+          <blockquote><p>No feature may require the reader to trust the tool blindly: show the evidence (the test, the spec, the diff, the coverage).</p></blockquote>
+          <figcaption><span class="quote-who">Design invariant</span><span>specs/vision.md</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="features" aria-labelledby="features-title">
+    <div class="wrap">
+      <header class="section-head">
+        <div class="section-head-row"><span class="kicker lc-text tl-violet">02 · What it does</span><span>names as in the README</span></div>
+        <h2 id="features-title">Nine ways to see what code does</h2>
+      </header>
+
+      <h3 class="tl-group">The five superpowers</h3>
+      <div class="card-grid cols-3">
+        <article class="card tl-teal" data-reveal>
+          <h4 class="card-title">Markdown viewer</h4>
+          <p class="card-body">Rendered markdown, mermaid diagrams included.</p>
+        </article>
+        <article class="card tl-teal" data-reveal>
+          <h4 class="card-title">AST / call-graph viewer</h4>
+          <p class="card-body">A gopls call graph with coverage and complexity per node.</p>
+        </article>
+        <article class="card tl-teal" data-reveal>
+          <h4 class="card-title">OpenAPI explorer</h4>
+          <p class="card-body">Source and rendered endpoints side by side.</p>
+        </article>
+        <article class="card tl-teal" data-reveal>
+          <h4 class="card-title">JSON-Schema enforcement</h4>
+          <p class="card-body">YAML and JSON checked as I type, CRDs included.</p>
+        </article>
+        <article class="card tl-teal" data-reveal>
+          <h4 class="card-title">Tests + coverage inspector</h4>
+          <p class="card-body">Test tree, gutter coverage, and coverage of my changed lines.</p>
+        </article>
+      </div>
+
+      <h3 class="tl-group">The READ flagships</h3>
+      <div class="card-grid cols-2">
+        <article class="card tl-violet" data-reveal>
+          <h4 class="card-title">Spec backbone</h4>
+          <p class="card-body">Specs that name their code and the tests that prove it.</p>
+        </article>
+        <article class="card tl-violet" data-reveal>
+          <h4 class="card-title">.claude explorer</h4>
+          <p class="card-body">Read-only catalog of agents, skills, hooks and MCP servers.</p>
+        </article>
+        <article class="card tl-violet" data-reveal>
+          <h4 class="card-title">Risk heatmap</h4>
+          <p class="card-body">Complexity times recent churn. Every hot tile shows why.</p>
+        </article>
+        <article class="card tl-violet" data-reveal>
+          <h4 class="card-title">AI-diff review</h4>
+          <p class="card-body">One net diff per file, with its spec, tests and reasons.</p>
+        </article>
+      </div>
+
+      <div class="tl-more">
+        <details class="tl-details">
+          <summary>How the heatmap scores a file</summary>
+          <div class="tl-details-body">
+            <p>Churn halves every 30 days. AI-attributed commits weigh more, because that is the code I most need to read.</p>
+            <figure class="codeblock">
+              <figcaption class="codeblock-head"><span class="codeblock-name">internal/insights/insights.go · two excerpts</span></figcaption>
+              <pre class="code" data-lang="go"><code>const (
+	// halfLifeDays: a commit's churn weight halves every this-many days, so recent
+	// activity dominates (a file hot last week outranks one hot last year).
+	halfLifeDays = 30.0
+	// aiWeight: a fully AI-authored file's risk is scaled by (1 + aiWeight), i.e. AI
+	// code is surfaced more prominently for human review (the thesis).
+	aiWeight = 0.75
+)
+
+		fr.Risk = float64(f.Complexity) * fr.Churn * (1 + aiWeight*fr.AIShare)</code></pre>
+            </figure>
+          </div>
+        </details>
+        <details class="tl-details">
+          <summary>Also in the repo</summary>
+          <div class="tl-details-body">
+            <ul class="list">
+              <li>Package map: the Go import graph, cycles flagged.</li>
+              <li>Git: status, gutter marks, side-by-side diffs, commit graph, file history.</li>
+              <li>Quake terminal: a login shell in a PTY.</li>
+              <li>Language registry: languages are data, with presets for Python, Rust and TypeScript servers.</li>
+              <li>37 built-in themes and a theme editor with contrast checks.</li>
+              <li>Command palette, leader-key rail, Makefile menu, and <code class="nowrap">tilde .</code> from the shell.</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="architecture" aria-labelledby="arch-title">
+    <div class="wrap">
+      <header class="section-head">
+        <div class="section-head-row"><span class="kicker lc-text tl-violet">03 · How it is organized</span><span>Wails v2 · one process</span></div>
+        <h2 id="arch-title">Go services behind one bridge</h2>
+        <p>One desktop process: Vue 3 in a system webview, Go beside it. They talk through bound methods, with no local server.</p>
+      </header>
+
+      <div id="tilde-components" class="tl-diagram">
+        <ul class="tl-fallback list">
+          <li>Webview (Vue 3, TypeScript): shell, editor, reading views, trust views, git views and terminal, all calling <code>bridge.ts</code>.</li>
+          <li>Wails v2 bridge: calls go down as <code>window.go.main.App.*</code>; events come up.</li>
+          <li>Go backend: one bound struct, <code>*App</code>, in front of the service files and the <code>internal/</code> packages.</li>
+          <li>Outside the process: the file system, language servers, <code>git</code>, <code>go test</code> and a login shell.</li>
+        </ul>
+      </div>
+
+      <ul class="tl-facts tl-after">
+        <li><span class="tl-facts-k">Frontend</span><span>Every call to Go goes through <code>bridge.ts</code>. Without Go it answers from fakes.</span></li>
+        <li><span class="tl-facts-k">Bridge</span><span>UI state goes through a pure reducer in Go. LSP, git and tests are direct calls.</span></li>
+        <li><span class="tl-facts-k">Backend</span><span>Server files gather inputs. Analysis packages are pure functions.</span></li>
+        <li><span class="tl-facts-k">Dependencies</span><span>Four direct Go modules. The schema engine and LSP client are written in the repo.</span></li>
+      </ul>
+
+      <details class="tl-details tl-after">
+        <summary>The Go service files and what each one owns</summary>
+        <div class="tl-details-body">
+          <div class="table-wrap">
+            <table class="table table-compact table-wide">
+              <caption class="sr-only">Go service files in package main, what each owns, and the main methods bound to the webview</caption>
+              <thead><tr><th scope="col">File</th><th scope="col">Owns</th><th scope="col">Bound methods (main ones)</th></tr></thead>
+              <tbody>
+                <tr><th scope="row" class="mono nowrap">app.go</th><td>The Elm model, workspace, settings, file and theme calls</td><td class="mono">State, Dispatch, OpenFile, SaveFile, ReadDir</td></tr>
+                <tr><th scope="row" class="mono nowrap">watchserver.go</th><td>Polling workspace watcher, emits <code>workspace:changed</code></td><td class="mono">event only</td></tr>
+                <tr><th scope="row" class="mono nowrap">langserver.go</th><td>Language-server manager: lazy start, capabilities, diagnostics</td><td class="mono">LspHover, LspDefinition, LspReferences, LspRename, LspCompletion</td></tr>
+                <tr><th scope="row" class="mono nowrap">langregserver.go</th><td>Language registry and presets</td><td class="mono">Languages, SaveLanguage, EnablePreset</td></tr>
+                <tr><th scope="row" class="mono nowrap">callgraphserver.go</th><td>Call graph and cyclomatic complexity</td><td class="mono">CallGraph, CallGraphNodeDetail</td></tr>
+                <tr><th scope="row" class="mono nowrap">testserver.go</th><td>Test discovery, runs, coverage, patch coverage</td><td class="mono">TestDiscover, TestRun, TestRunCoverage</td></tr>
+                <tr><th scope="row" class="mono nowrap">gitserver.go</th><td>Status, diffs, log, commit detail</td><td class="mono">GitStatus, GitDiff, GitSplitDiff, GitLog</td></tr>
+                <tr><th scope="row" class="mono nowrap">specserver.go</th><td>The spec backbone</td><td class="mono">SpecCatalog, SpecForFile, SpecDetail, SpecRunTests</td></tr>
+                <tr><th scope="row" class="mono nowrap">changeserver.go</th><td>AI-diff review</td><td class="mono">ChangeReview, ChangeReviewDiff, ReviewFileCoverage</td></tr>
+                <tr><th scope="row" class="mono nowrap">insightsserver.go</th><td>Risk heatmap and its evidence</td><td class="mono">InsightsReport, InsightsFileEvidence</td></tr>
+                <tr><th scope="row" class="mono nowrap">pkgserver.go</th><td>Package import graph</td><td class="mono">PackageGraph</td></tr>
+                <tr><th scope="row" class="mono nowrap">claudeserver.go</th><td>The <code>.claude</code> catalog</td><td class="mono">ClaudeCatalog</td></tr>
+                <tr><th scope="row" class="mono nowrap">schemaserver.go</th><td>Schema engine wiring and CRD scan</td><td class="mono">SchemaDiagnostics, SchemaCompletion, SchemaView</td></tr>
+                <tr><th scope="row" class="mono nowrap">renderserver.go</th><td>OpenAPI render model</td><td class="mono">RenderOpenAPI</td></tr>
+                <tr><th scope="row" class="mono nowrap">jsonserver.go</th><td>JSON and JSONC format and minify</td><td class="mono">FormatJSON, MinifyJSON</td></tr>
+                <tr><th scope="row" class="mono nowrap">setupserver.go</th><td>First-run setup and the CLI link</td><td class="mono">SetupInfo, InstallCLI</td></tr>
+                <tr><th scope="row" class="mono nowrap">terminal.go</th><td>PTY session for the quake terminal</td><td class="mono">TermStart, TermWrite, TermResize</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section class="section" id="spec-backbone" aria-labelledby="spec-title">
+    <div class="wrap">
+      <header class="section-head">
+        <div class="section-head-row"><span class="kicker lc-text tl-violet">04 · The spec backbone</span><span>specs/ · 27 specs in the repo</span></div>
+        <h2 id="spec-title">Specs that point at code and tests</h2>
+        <p>A spec is markdown with a short YAML header. The header names the files it governs and the tests that prove it.</p>
+      </header>
+
+      <div class="tl-two">
+        <figure class="codeblock">
+          <figcaption class="codeblock-head"><span class="codeblock-name">specs/spec-backbone.md</span></figcaption>
+          <pre class="code" data-lang="yaml"><code>---
+id: spec-backbone
+status: approved
+governs:
+  - internal/spec/**
+  - specserver.go
+  - frontend/src/SpecsPanel.vue
+tests:
+  - TestDiscover
+  - TestSplitFrontmatter
+  - TestSniffOpenAPI
+  - TestIsArchDoc
+---</code></pre>
+        </figure>
+        <div class="stack">
+          <dl class="dl tl-dl">
+            <dt>Forward</dt>
+            <dd><code>governs</code> resolves to files. No match: orphan.</dd>
+            <dt>Reverse</dt>
+            <dd>Any file finds its governing spec.</dd>
+            <dt>Evidence</dt>
+            <dd>Declared <code>tests</code> run on demand.</dd>
+          </dl>
+          <div class="callout callout-open">
+            <span class="callout-title">Planned, not shipped</span>
+            Grading a spec as satisfied or unmet is still a draft.
+          </div>
+        </div>
+      </div>
+
+      <div id="tilde-spec-model" class="tl-diagram tl-after">
+        <ul class="tl-fallback list">
+          <li><code>Catalog</code> holds the specs, OpenAPI files and architecture docs found in the workspace.</li>
+          <li><code>Spec</code> governs zero or more files and declares tests that produce <code>TestResult</code> rows.</li>
+          <li><code>FileReview</code>, one changed file in a review, points at its file and at zero or one governing spec.</li>
+        </ul>
+      </div>
+
+      <details class="tl-details tl-after">
+        <summary>The five laws every change follows</summary>
+        <div class="tl-details-body">
+          <ol class="tl-laws">
+            <li>Minimal dependencies.</li>
+            <li>Interfaces at every seam, and every interface ships a fake.</li>
+            <li>Functional and procedural, with a pure reducer at the core.</li>
+            <li>cgo is confined.</li>
+            <li>No em-dashes, anywhere.</li>
+          </ol>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section class="section" id="flow" aria-labelledby="flow-title">
+    <div class="wrap">
+      <header class="section-head">
+        <div class="section-head-row"><span class="kicker lc-text tl-violet">05 · One flow</span><span>changeserver.go</span></div>
+        <h2 id="flow-title">Reviewing an AI change</h2>
+        <p>One row per changed file, each with its spec and tests. Nothing expensive runs until I ask.</p>
+      </header>
+
+      <div id="tilde-review-flow" class="tl-diagram">
+        <ol class="tl-fallback list">
+          <li>Pick a base and a mode: base, mine (fork point) or unpushed.</li>
+          <li><code>ChangeReview(base, mode)</code> asks git for the changed lines per file.</li>
+          <li>Each changed path is matched to the first tagged spec that governs it.</li>
+          <li><code>review.Assess</code> returns plain reasons per file, attention first. No tests have run.</li>
+          <li>On request: the net diff, coverage for the file's package, and the spec's declared tests.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-tight tl-closing" id="next" aria-labelledby="next-title">
+    <div class="wrap">
+      <header class="section-head">
+        <div class="section-head-row"><span class="kicker">Keep reading</span></div>
+        <h2 id="next-title">Next</h2>
+      </header>
+      <div class="card-grid cols-3">
+        <a class="card tl-teal" href="../glacier/index.html">
+          <span class="card-kicker">Open source</span>
+          <h3 class="card-title">Glacier</h3>
+          <p class="card-body">A Go framework of small libraries and a CLI built only from them.</p>
+          <span class="card-go">Open the Glacier page</span>
+        </a>
+        <a class="card layer-control" href="../../aether/index.html">
+          <span class="card-kicker">Architecture design</span>
+          <h3 class="card-title">Aether</h3>
+          <p class="card-body">A platform design for teams that let AI agents change their code.</p>
+          <span class="card-go">Read the design</span>
+        </a>
+        <a class="card tl-violet" href="../../index.html">
+          <span class="card-kicker">Home</span>
+          <h3 class="card-title">About me</h3>
+          <p class="card-body">Open source, what I believe about platforms, how I run delivery and my writing.</p>
+          <span class="card-go">Back to home</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot">
+      <a class="wordmark" href="../../index.html">Nathan Brophy</a>
+      <nav class="foot-links" aria-label="Footer">
+        <a href="../../aether/index.html">Aether</a>
+        <a href="../../projects/glacier/index.html">Glacier</a>
+        <a href="../../projects/tilde/index.html">Tilde</a>
+        <a href="https://github.com/nathanbrophy" target="_blank" rel="me noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/nathan-brophy-905a16171" target="_blank" rel="me noopener noreferrer">LinkedIn</a>
+        <a href="https://medium.com/@nathanpbrophy" target="_blank" rel="me noopener noreferrer">Medium</a>
+      </nav>
+    </div>
+    <p class="foot-note">This site is static HTML with no trackers.</p>
+  </div>
+</footer>
+</body>
+</html>
+

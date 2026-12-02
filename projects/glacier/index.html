@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glacier · Nathan Brophy</title>
+<meta name="description" content="Glacier is my open source Go framework: 15 small libraries in three tiers and a CLI built only from them, developed spec first.">
+<meta name="theme-color" content="#0b0e15">
+<meta name="color-scheme" content="dark">
+<style>html{background:#0b0e15}</style>
+<script type="speculationrules">
+{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"selector_matches":"[target=_blank], [download]"}}]},"eagerness":"moderate"}]}
+</script>
+<script>
+(function(){try{var d=document.documentElement,q=new URLSearchParams(location.search),
+g=function(k){var v=q.get(k);if(!v)try{v=localStorage.getItem('site.'+k)}catch(e){}return v},
+c=g('contrast')||(matchMedia('(prefers-contrast: more)').matches?'aaa':'aa');
+d.setAttribute('data-contrast',c==='aaa'?'aaa':'aa');
+d.setAttribute('data-color',g('color')==='mono'?'mono':'full');}catch(e){}})();
+</script>
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Michroma&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/diagrams.css">
+<link rel="stylesheet" href="../../assets/css/glacier.css">
+<script defer src="../../assets/js/site.js"></script>
+<script defer src="../../assets/js/diagrams.js"></script>
+<script defer src="../../assets/js/projects/glacier-diagrams.js"></script>
+</head>
+<body class="page-glacier">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap site-header-inner">
+    <a class="wordmark" href="../../index.html">Nathan Brophy</a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="../../projects/glacier/index.html" aria-current="page">Glacier</a>
+      <a href="../../projects/tilde/index.html">Tilde</a>
+      <a href="../../aether/index.html">Aether</a>
+      <a href="../../index.html#writing">Writing</a>
+    </nav>
+    <div class="site-links">
+      <a href="https://github.com/nathanbrophy" target="_blank" rel="me noopener noreferrer">GitHub</a>
+      <a href="https://www.linkedin.com/in/nathan-brophy-905a16171" target="_blank" rel="me noopener noreferrer">LinkedIn</a>
+      <div class="display-menu" data-display>
+        <button class="display-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="display-panel">
+          <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"/></svg>
+          <span class="display-btn-label">Display</span>
+        </button>
+        <div class="display-panel" id="display-panel" role="group" aria-label="Display settings" hidden>
+          <div class="display-row">
+            <span class="display-row-label" id="display-contrast-label">Contrast</span>
+            <div class="pill-group" role="group" aria-labelledby="display-contrast-label">
+              <button class="pill" type="button" data-display-set="contrast:aa" aria-pressed="true">AA</button>
+              <button class="pill" type="button" data-display-set="contrast:aaa" aria-pressed="false">AAA</button>
+            </div>
+          </div>
+          <div class="display-row">
+            <span class="display-row-label" id="display-color-label">Color</span>
+            <div class="pill-group" role="group" aria-labelledby="display-color-label">
+              <button class="pill" type="button" data-display-set="color:full" aria-pressed="true">Full</button>
+              <button class="pill" type="button" data-display-set="color:mono" aria-pressed="false">Mono</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero-compact">
+    <div class="wrap hero-compact-inner has-aside">
+      <div>
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="../../index.html">Home</a></li>
+            <li aria-current="page">Glacier</li>
+          </ol>
+        </nav>
+        <span class="kicker">Open source · Go framework</span>
+        <h1>Glacier</h1>
+        <p class="lead">A Go framework: 15 small libraries in three tiers, and one CLI built only from them.</p>
+        <div class="hero-meta">
+          <span class="chip chip-neutral">Go 1.25+</span>
+          <span class="chip chip-neutral">Apache-2.0</span>
+          <span class="chip chip-neutral">Spec first</span>
+          <span class="chip chip-open">v0.3.0 · pre-1.0</span>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://github.com/nathanbrophy/glacier" target="_blank" rel="noopener noreferrer">Repository</a>
+          <a class="btn" href="https://nathanbrophy.github.io/glacier/" target="_blank" rel="noopener noreferrer">Docs site</a>
+          <a class="btn" href="https://pkg.go.dev/github.com/nathanbrophy/glacier" target="_blank" rel="noopener noreferrer">pkg.go.dev</a>
+        </div>
+        <div class="callout callout-open gl-status">
+          <span class="callout-title">Status</span>
+          All 15 packages and the CLI are in the repo. It is tagged v0.3.0 and still <span class="nowrap">pre-1.0</span>.
+        </div>
+      </div>
+      <div class="hero-compact-aside gl-hero-aside">
+        <figure class="gl-term">
+          <figcaption class="gl-term-head">
+            <span class="gl-term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="gl-term-title">glacier init</span>
+            <span class="gl-term-tag">cmd/glacier</span>
+          </figcaption>
+          <div class="gl-term-body" role="img" aria-label="Terminal: glacier init my-app --yes reports nine project files, from go.mod to assets/mascot.go, then prints an all set box with the next steps: cd my-app, glacier generate, glacier test.">
+            <span class="gl-line"><span class="gl-ps">$</span> <span class="gl-cmd">glacier init my-app --yes</span></span>
+            <span class="gl-line gl-calm"><span class="gl-k">ʕ•ᴥ•ʔ</span> glacier init</span>
+            <span class="gl-line gl-calm"><span class="gl-k">ʕ•ᴥ•ʔ</span>   ✓ go.mod</span>
+            <span class="gl-line gl-calm"><span class="gl-k">ʕ•ᴥ•ʔ</span>   ✓ .gitignore</span>
+            <span class="gl-line gl-calm"><span class="gl-k">ʕ•ᴥ•ʔ</span>   ✓ README.md</span>
+            <span class="gl-line gl-calm"><span class="gl-k">ʕ•ᴥ•ʔ</span>   ✓ CLAUDE.md</span>
+            <span class="gl-line gl-calm"><span class="gl-k">ʕ•ᴥ•ʔ</span>   ✓ LICENSE</span>
+            <span class="gl-line gl-calm"><span class="gl-k">ʕ•ᴥ•ʔ</span>   ✓ cmd/my-app/main.go</span>
+            <span class="gl-line gl-calm"><span class="gl-k">ʕ•ᴥ•ʔ</span>   ✓ cmd/my-app/serve.go</span>
+            <span class="gl-line gl-calm"><span class="gl-k">ʕ•ᴥ•ʔ</span>   ✓ cmd/my-app/zz_generated_cli.go</span>
+            <span class="gl-line gl-calm"><span class="gl-k">ʕ•ᴥ•ʔ</span>   ✓ assets/mascot.go</span>
+            <span class="gl-box">
+              <span class="gl-box-title"><span class="gl-k">ʕ⌐■-■ʔ</span>  all set.</span>
+              <span class="gl-line">Project "my-app" is ready.</span>
+              <span class="gl-line gl-blank"> </span>
+              <span class="gl-line">Next steps:</span>
+              <span class="gl-line">  cd my-app</span>
+              <span class="gl-line">  glacier generate</span>
+              <span class="gl-line">  glacier test</span>
+            </span>
+          </div>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="why">
+    <div class="wrap">
+      <header class="section-head">
+        <div class="section-head-row"><span class="kicker">01 · Why I built it</span></div>
+        <h2>Less plumbing, more Go</h2>
+      </header>
+      <div class="prose gl-why">
+        <p>I built Glacier because most Go services start with the same plumbing: options, errors, logging, config, a CLI, test helpers. Each copy differs a little, and bugs hide in the differences. Glacier writes that layer once, on the standard library and a short dependency list.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="organized">
+    <div class="wrap">
+      <header class="section-head">
+        <div class="section-head-row"><span class="kicker">02 · How it is organized</span></div>
+        <h2>Three tiers, imports point down</h2>
+        <p>You can take one leaf, say the HTTP client, without the rest. Select a package for what it does.</p>
+      </header>
+
+      <div class="gl-diagram" id="glacier-packages">
+        <div class="gl-fallback">
+          <ul>
+            <li>Kernel: option, errs, log, assert, term.</li>
+            <li>Mid: concur, fluent, conf, fixture, obs. Each imports only kernel packages.</li>
+            <li>Leaves: cli, mock, httpmock, httpc, cache. No leaf imports another.</li>
+            <li>Binaries: cmd/glacier composes every package. cmd/cligen wraps cli/gen.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="table-wrap gl-after">
+        <table class="table gl-tiers">
+          <caption class="sr-only">Glacier tiers, their packages and the import rule for each</caption>
+          <thead>
+            <tr><th scope="col">Tier</th><th scope="col">Packages</th><th scope="col">Rule</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row"><span class="gl-tier layer-front"><span class="lc-dot"></span>Binaries</span></th><td><code>cmd/glacier</code> <code>cmd/cligen</code></td><td>Leaves meet only here. Nothing imports <code>cmd/</code>.</td></tr>
+            <tr><th scope="row"><span class="gl-tier layer-supply"><span class="lc-dot"></span>Leaves</span></th><td><code>cli</code> <code>mock</code> <code>httpmock</code> <code>httpc</code> <code>cache</code></td><td>No leaf imports another leaf.</td></tr>
+            <tr><th scope="row"><span class="gl-tier layer-control"><span class="lc-dot"></span>Mid</span></th><td><code>concur</code> <code>fluent</code> <code>conf</code> <code>fixture</code> <code>obs</code></td><td>No mid package imports another.</td></tr>
+            <tr><th scope="row"><span class="gl-tier layer-data"><span class="lc-dot"></span>Kernel</span></th><td><code>option</code> <code>errs</code> <code>log</code> <code>assert</code> <code>term</code></td><td><code>option</code> imports nothing from Glacier.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="section" id="contracts">
+    <div class="wrap">
+      <header class="section-head">
+        <div class="section-head-row"><span class="kicker">03 · The shared contracts</span></div>
+        <h2>One way to configure, fail and cancel</h2>
+        <p>Fifteen packages feel like one framework only if they agree on the small things.</p>
+      </header>
+
+      <div class="gl-diagram" id="glacier-contracts">
+        <div class="gl-fallback">
+          <ul>
+            <li><code>option.Option[T]</code> is sealed. Only <code>option.OptionFunc[T]</code> implements it.</li>
+            <li><code>cli.App</code> runs any struct with <code>Run(ctx) error</code> and maps <code>cli.ExitCoder</code> errors to exit codes.</li>
+            <li><code>conf.FlagSource</code> is declared in conf and implemented in cli, so conf never imports cli.</li>
+          </ul>
+        </div>
+      </div>
+
+      <dl class="dl gl-after">
+        <dt>Options</dt>
+        <dd>One sealed generic protocol. <code>Strict()</code> reports every failure in one pass.</dd>
+        <dt>Errors</dt>
+        <dd><code>package: action: cause</code>. A malformed sentinel panics at init.</dd>
+        <dt>Context</dt>
+        <dd>First parameter of anything that does I/O. Signals become cancellation.</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section" id="flow">
+    <div class="wrap">
+      <header class="section-head">
+        <div class="section-head-row"><span class="kicker">04 · One flow</span></div>
+        <h2>glacier generate, main to exit code</h2>
+        <p>One command touches most of the contracts. Step through it.</p>
+      </header>
+
+      <div class="gl-diagram" id="glacier-flow">
+        <div class="gl-fallback">
+          <ol>
+            <li>A generated <code>init()</code> registers every command on <code>cli.Default</code>.</li>
+            <li><code>main</code> sets up color and logging, then calls <code>cli.Default.Main()</code>.</li>
+            <li><code>App.Run</code> parses and validates flags, then gets a context cancelled on SIGINT or SIGTERM.</li>
+            <li><code>GenerateCmd.Run</code> schedules one task per generator on a <code>concur.Group</code>.</li>
+            <li>With <code>--check</code> the output is compared with disk. Otherwise it is written by temp file and rename.</li>
+            <li>Drift exits 69, a generator failure 64, success 0.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="cli">
+    <div class="wrap">
+      <header class="section-head">
+        <div class="section-head-row"><span class="kicker">05 · CLI and code generation</span></div>
+        <h2>A struct, some comments, a generator</h2>
+        <p>A command is a struct with a <code>Run</code> method: fields become flags, comments become help, and a generator writes the wiring.</p>
+      </header>
+
+      <figure class="codeblock gl-code">
+        <figcaption class="codeblock-head"><span class="codeblock-name">cmd/glacier/commands/generate.go (trimmed)</span></figcaption>
+        <pre class="code" data-lang="go"><code>// GenerateCmd runs Glacier code generators.
+//
+// +glacier:command name=generate parent=glacier
+type GenerateCmd struct {
+	// Patterns are the go/packages patterns to generate for (default ./...).
+	//
+	// +glacier:positional
+	Patterns []string
+
+	// Check performs drift detection without writing files.
+	//
+	// +glacier:default false
+	Check bool
+	// ...
+}</code></pre>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section section-tight" id="next">
+    <div class="wrap">
+      <header class="section-head">
+        <div class="section-head-row"><span class="kicker">Keep reading</span></div>
+        <h2>Next</h2>
+      </header>
+      <div class="card-grid cols-3">
+        <a class="card layer-supply" href="../tilde/index.html">
+          <span class="card-kicker">Open source</span>
+          <h3 class="card-title">Tilde</h3>
+          <p class="card-body">A reading-first desktop IDE, built in Go and Vue.</p>
+          <span class="card-go">Open the Tilde page</span>
+        </a>
+        <a class="card layer-control" href="../../aether/index.html">
+          <span class="card-kicker">Architecture design</span>
+          <h3 class="card-title">Aether</h3>
+          <p class="card-body">A platform design for teams that let AI agents change their code.</p>
+          <span class="card-go">Read the design</span>
+        </a>
+        <a class="card layer-data" href="../../index.html">
+          <span class="card-kicker">Home</span>
+          <h3 class="card-title">About me</h3>
+          <p class="card-body">Open source, what I believe about platforms, how I run delivery and my writing.</p>
+          <span class="card-go">Back to home</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot">
+      <a class="wordmark" href="../../index.html">Nathan Brophy</a>
+      <nav class="foot-links" aria-label="Footer">
+        <a href="../../aether/index.html">Aether</a>
+        <a href="../../projects/glacier/index.html">Glacier</a>
+        <a href="../../projects/tilde/index.html">Tilde</a>
+        <a href="https://github.com/nathanbrophy" target="_blank" rel="me noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/nathan-brophy-905a16171" target="_blank" rel="me noopener noreferrer">LinkedIn</a>
+        <a href="https://medium.com/@nathanpbrophy" target="_blank" rel="me noopener noreferrer">Medium</a>
+      </nav>
+    </div>
+    <p class="foot-note">This site is static HTML with no trackers.</p>
+  </div>
+</footer>
+</body>
+</html>
+

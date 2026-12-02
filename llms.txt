@@ -1,0 +1,181 @@
+# Nathan Brophy
+
+> Platform architect and engineering leader in Minneapolis, MN. This is the plain-text version of my portfolio site.
+
+Links: GitHub https://github.com/nathanbrophy , LinkedIn https://www.linkedin.com/in/nathan-brophy-905a16171 , Medium https://medium.com/@nathanpbrophy
+
+Pages (paths relative to the site root). The top nav on every page is Glacier, Tilde, Aether, Writing.
+
+- index.html: home. Open source, principles, delivery with agents, system design, writing, contact.
+- projects/glacier/index.html: Glacier, a Go application framework.
+- projects/tilde/index.html: Tilde, a reading-first IDE for reviewing AI-written code.
+- aether/index.html: Aether, a platform system design.
+
+## Who I am
+
+I build internal developer platforms, CI/CD and release tooling on Kubernetes, AWS and Google Cloud, and I manage the teams that run them. I still write Go, design Kubernetes operators, and carry the pager for the systems my teams run.
+
+## Open source
+
+### Glacier
+
+https://github.com/nathanbrophy/glacier (Go, Apache-2.0). "Less plumbing. More Go."
+
+A Go framework of small, separate libraries plus a CLI, the Glacier SDK, built only from those libraries.
+
+- Three tiers. Kernel: `option`, `errs`, `log`, `assert`, `term`. Mid: `concur`, `fluent`, `conf`, `fixture`, `obs`. Leaves: `cli`, `mock`, `httpmock`, `httpc`, `cache`.
+- Leaves never import each other, so I can take one without the rest.
+- The SDK has nine commands: `init`, `new`, `generate`, `lint`, `test`, `version`, `explain`, `vibe`, `completions`.
+- Code generation: project scaffolding, CLI wiring and typed interface mocks. Generated files are committed.
+- Status: pre-release. All the packages and the SDK are implemented. Some specs are not yet verified.
+
+### Tilde
+
+https://github.com/nathanbrophy/tilde-ide (Go, Wails v2, Vue 3, Apache-2.0). "A reading-first IDE for the AI age".
+
+A desktop IDE for reviewing code that AI wrote. No chat sidebar and no LLM autocomplete. The spec and the test are the anchors for "correct and intended".
+
+- Spec backbone: a spec names the files it governs and the tests that prove it. Tilde maps any file back to its spec and runs that spec's tests.
+- AI-diff review: one net diff per changed file, shown with its spec, its tests, the reasons it needs attention, and coverage.
+- Risk heatmap: complexity times recent churn per Go file, biased toward AI-attributed commits. Every hot tile shows why.
+- Also: call graph with coverage, tests and patch coverage, OpenAPI explorer, JSON-Schema engine, read-only `.claude` explorer, git suite, terminal.
+- Architecture: one desktop process. A Go backend and a system webview share it through Wails.
+- Limits: call graph, tests, coverage and the heatmap are Go-first. Spec grading is planned, not shipped. Builds are unsigned.
+- Status: v0.6.0. Releases for macOS and Windows with checksums and build provenance. Linux builds from source.
+
+## What I believe about platforms
+
+- **A platform should reduce information, not create it.** Show people the gap that needs them. Keep everything else one click away.
+- **If you need a ticket to make a change, the platform failed.** Everything that happens emits an event something else can consume.
+- **An agent is only as good as the world you let it test in.** A sandbox that does not look like production finds its bugs after deploy.
+- **Approve the plan, not the code.** Human judgment goes into design and test strategy. Agents implement against it.
+- **Guardrails, not gatekeepers.** You should only meet a standard when your change breaks it, and then you should be able to ask why.
+- **Build it bespoke, on boring, open parts.** A platform should fit the teams that use it. It should not need a new orchestrator to do that.
+- **Ship it to teams, do not wait for them.** The platform team uses every change first. When it makes our own work better, we bring it to everyone.
+
+## How I run delivery with agents
+
+People design, agents implement, and an agent that did not write the code checks it.
+
+1. **Design first.** Most of the effort goes into system design, product design and the test strategy.
+2. **Approve the plan.** The design lands in the repo as a spec. The team approves the plan, not the code.
+3. **Agents implement.** An agent writes the code and tests against the spec, in a production-like sandbox.
+4. **Someone else checks.** A different agent maps every requirement to a test and shows only the gaps.
+5. **People where it matters.** Code used in more than five places, new abstractions and critical paths always stop for a person.
+6. **Tests become the floor.** Approved tests join CI for every future change.
+
+## System design: Aether
+
+Aether is a platform I designed for teams that let AI agents change their code. Every change becomes an event, so the context agents work from stays current.
+
+An agent is only as good as the context it works from. In most repos that context goes stale the moment a schema changes or a build lands, and the checks that keep a change safe are spread across separate tools. Aether treats every change as an event. Events keep the context current, and the same events pass through policy, signing and an audit log on the way.
+
+Where I drew the line: Aether holds the control plane: events, the log and policy decisions. Code, builds, clusters, secrets and models stay with each team, so it never hosts source or touches a production cluster.
+
+### The four layers
+
+- **L1 Data.** Registries for schemas, mocks, seeds and tests, fed by one event stream (NATS JetStream) and written to a tamper-evident log.
+- **L2 Control plane.** CEL policy at every decision point, a CI action that runs inside the team's own workflow, GitOps deploys with a circuit breaker, sandboxes and network isolation.
+- **L3 Supply chain.** Lockfiles verified, builds attested, SBOMs reconciled, artifacts signed with Sigstore, vulnerabilities ranked by exposure.
+- **L4 Front door.** The one way in for people and their agents: web UI, CLI, API and a managed MCP server.
+
+### How a change flows
+
+One merge request, from the first push to the merge decision:
+
+1. A developer or their agent opens an MR that names its spec. The SCM webhook lands on the event bus as `change.opened`.
+2. The schema registry diffs the changed schemas with a vendor tool per format. A break of the compatibility mode raises `schema.break.detected`.
+3. The mock registry builds signed WireMock bundles that CI, a sandbox or a laptop can pull. Aether hosts no mock endpoints.
+4. In the team's own CI, the lockfile is checked against policy, the tests run with mocks and seed data, and results and coverage go to the test registry. An acceptance criterion with no test is flagged.
+5. A review agent comments on the MR. The review informs; it does not block the merge.
+6. Before merge, the `change.merge` policy hook decides: allow, or deny with reasons and a fix. The decision is logged with who acted and which agent acted for them.
+
+### Trade-offs
+
+| I chose | Instead of | What it costs |
+|---|---|---|
+| Keep builds, clusters and models with the team; host only the control plane | Running builds and environments for them | Aether does not own the runner, so trust has to come from checking what CI claims |
+| Context that catches up in minutes, with every answer naming the commit it reflects | Context fresh within seconds | An agent can act on context a few minutes old |
+| Verify lockfiles in CI | Running a dependency proxy | It checks what was declared and resolved, not each network fetch |
+| Store each policy decision with its result and reasons | A full, replayable record of every decision | An old decision cannot be replayed exactly |
+| Embeddings on the team's own model key | Hosting an open model | Semantic search is off until a key is added; graph queries still work |
+| Authors declare the schema version in the file | Deriving the version from the diff | It relies on people bumping it, so a mismatch with the diff is flagged |
+
+### Two files a team writes
+
+The examples use a made-up payments service.
+
+`aether.yaml` is the one file in each repo. `aether init` writes what it found into it, so nothing about discovery is hidden.
+
+```yaml
+version: 1
+project: payments
+services:
+  api:
+    path: services/api
+    provides: [schemas/orders.openapi.yaml, proto/refunds.proto]
+    consumes: [stripe, schemas/ledger.avsc]
+  worker:
+    path: services/worker
+schemas:
+  - path: schemas/orders.openapi.yaml
+    compat: backward          # backward | forward | full | none, default backward
+  - path: db/migrations
+    kind: postgres-migrations
+tests:
+  junit: ["**/junit*.xml"]
+  coverage: ["**/coverage.out", "**/lcov.info"]
+external: [stripe, openai]
+features:
+  build:
+    mode: managed             # managed | byo | off
+    byo:
+      lockfiles: [package-lock.json, go.sum]
+      sbom: dist/sbom.spdx.json   # optional; generated if absent
+  sign: true
+  mocks: true
+  seeds: true
+  tests: true
+  review: true
+  mcp: true
+```
+
+Policies are YAML with CEL expressions. Every rule carries a message and a fix, so a denial tells the author what to do next.
+
+```yaml
+apiVersion: aether.dev/v1
+kind: Policy
+metadata:
+  name: no-breaking-without-approval
+  pack: baseline@1.2.0
+spec:
+  hook: change.merge
+  mode: enforce                 # enforce | warn | audit
+  match: "change.schemas.exists(s, s.breaking)"
+  rules:
+    - id: approved
+      expr: "change.approvals.exists(a, a.role == 'contract-owner')"
+      message: "Breaking schema change needs a contract owner's approval."
+      fix: "Ask {{owners}} to approve, or bump to a new major and keep v1."
+  exceptions:
+    - expr: "repo.labels.exists(l, l == 'prototype')"
+      expires: 2027-01-01
+```
+
+## Writing
+
+On Medium: https://medium.com/@nathanpbrophy
+
+- GitOps Is a Control Loop, Not a Repository (May 2026): putting YAML in a repo is not GitOps; the reconcile loop is. https://medium.com/@nathanpbrophy/gitops-is-a-control-loop-not-a-repository-23fb998c4ad7
+- Event Driven Architecture for Incident Response (Jun 2023): automation and serverless for running an incident response plan. https://medium.com/@nathanpbrophy/event-driven-architecture-for-incident-response-11ec48e0c1f0
+- Operations and Procedure as Code (OPAC) (Apr 2023): how to codify an operations team. https://medium.com/@nathanpbrophy/operations-and-procedure-as-code-opac-86cc69b3bc30
+- Kubernetes and the Encyclopedia of Install Technologies (Mar 2023): why install guides for cloud projects come in so many shapes. https://medium.com/@nathanpbrophy/kubernetes-and-the-encyclopedia-of-install-technologies-50e780d20a1d
+- How to Build a Scalable API for Today, Tomorrow and Yesterday (Feb 2023): APIs that keep up as they and their consumers change. https://medium.com/@nathanpbrophy/how-to-build-a-scalable-api-for-today-tomorrow-and-yesterday-99c2234e429f
+- Using NFS to Simulate Metropolitan Disaster Recovery in OpenShift (Apr 2022): testing metro DR for production clusters. https://medium.com/@nathanpbrophy/using-nfs-to-simulate-metropolitan-disaster-recovery-in-an-openshift-environment-3f3a8c94baab
+- OLM, and Operator Permissions Declassified (Apr 2022): what an operator can do to your cluster, and how it should ask. https://medium.com/@nathanpbrophy/olm-and-operator-permissions-declassified-54cd1465f2b4
+
+## Contact
+
+- GitHub: https://github.com/nathanbrophy
+- LinkedIn: https://www.linkedin.com/in/nathan-brophy-905a16171
+- Medium: https://medium.com/@nathanpbrophy
